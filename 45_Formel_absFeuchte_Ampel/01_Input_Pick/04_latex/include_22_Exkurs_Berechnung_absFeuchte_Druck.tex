@@ -19,9 +19,12 @@ af_vakuum = absolute_feuchte(20, 85, 91325)
 print(f"Normal: {af_normal:.2f} g/kg")
 print(f"Vakuum: {af_vakuum:.2f} g/kg")
 \end{minted}
+
 Daraus ergibt sich:
 \begin{equation}
-    \text{aF}(\vartheta, rF, p) = 622 \cdot \frac{\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}}{p - \left(\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}\right)} \quad \left[\frac{\text{g}}{\text{kg}}\right]
+    \text{aF}(\vartheta, rF, p) 
+%   = 622 \cdot \frac{e(\vartheta, rF)}{p - e(\vartheta, rF)}
+    = 622 \cdot \frac{\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}}{p - \left(\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}\right)} \quad \left[\frac{\text{g}}{\text{kg}}\right]
 \end{equation}
 Mit  
 \begin{align}
@@ -31,12 +34,23 @@ e(\vartheta, rF) &= \frac{rF}{100} \cdot e_{\text{sat}}(\vartheta) \quad [\text{
 folgt daraus die kompakte Form der absoluten Feuchte unter Berücksichtigung des Drucks:
 \begin{align}
 \text{aF}(\vartheta, rF, p) &= 622 \cdot \frac{e(\vartheta, rF)}{p - e(\vartheta, rF)} \quad \left[\frac{\text{g}}{\text{kg}}\right]
+\label{eq:KI_aF} 
 \end{align}
+
 wobei
-\begin{align*}
-\vartheta &= \text{Temperatur in } ^\circ\text{C} \\[3ex]
-rF &= \text{Relative Luftfeuchtigkeit in } \% \, (0 \dots 100) \\[3ex]
-p &= \text{Tatsächlicher Gesamtdruck (Betriebsdruck) in Pa} \\[3ex]
-e_{\text{sat}} &= \text{Sättigungsdampfdruck in Pa} \\[3ex]
-e &= \text{Tatsächlicher Wasserdampfpartialdruck in Pa}
-\end{align*}
+\begin{itemize}
+    \item $\vartheta$: Temperatur in $^\circ\text{C}$
+    \item $rF$: Relative Luftfeuchtigkeit in $\% \, (0 \dots 100)$ 
+    \item $p$: Tatsächlicher Gesamtdruck (Betriebsdruck) in Pa
+    \item $e_{\text{sat}}$: Sättigungsdampfdruck in Pa
+    \item $e$: Tatsächlicher Wasserdampfpartialdruck in Pa
+\end{itemize}
+
+\begin{tcolorbox}[
+    colback=blue!5!white,    % Hintergrundfarbe (5% Blau, 95% Weiß)
+    colframe=blue!75!black,  % Rahmen- und Titelfarbe
+    title=Offener Punkt,     % Titel des Kastens
+    fonttitle=\bfseries      % Fette Titelschrift
+]
+    Die Fomel \eqref{eq:KI_aF} kann nur eine Näherung sein.
+\end{tcolorbox}

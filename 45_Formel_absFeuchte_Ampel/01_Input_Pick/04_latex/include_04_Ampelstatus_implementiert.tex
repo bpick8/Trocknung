@@ -1,0 +1,59 @@
+\section{Ampelstatus aktuelle Implementierung}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Übersicht der der Ampelstatus} % Optional: Tabellenüberschrift
+    \label{tab:ampelstatus}                  % Optional: Label für Verweise
+    \begin{tabular}{lll}
+        \toprule
+        Status & relative Feuchte & Differenz absolute Feuchte \\
+        \midrule
+        Rot  & $rF_i \ge 65\,\% $       & $\Delta aF> 3 \frac{\mathrm{g}}{\mathrm{m}^3}$ \\ \addlinespace 
+        Gelb & $65 > rF_i > 50$         & $\Delta aF\le 3\,\frac{\mathrm{g}}{\mathrm{m}^3}$ \\ \addlinespace
+        Grün & $50 \ge rF_i$            & $\Delta aF\le 2\,\frac{\mathrm{g}}{\mathrm{m}^3}$ \\ \addlinespace
+        nicht definiert & sonst                           & sonst \\  \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xmin=0, xmax=110,
+            ymin=0, ymax=6.3,
+            xlabel={$rF_i \left[\%\right]$}, ylabel={$\Delta aF \left[\frac{\mathrm{g}}{\mathrm{m}^3}\right]$},
+            %axis equal, % Verhindert Verzerrungen (wichtig für Kreise/Quadrate)
+            %grid=major,
+            %legend pos=outer north east
+            % Hier wird das x-Label nach links und unten verschoben:
+            x label style={
+                at={(axis description cs:1,-0.08)}, % 0 = ganz links, negativ = unterhalb
+                anchor=north west % Richtet den Text sauber aus
+            },
+            % optional fürs y-Label (falls das auch angepasst werden soll):
+            y label style={
+                at={(axis description cs:-0.05,1)}, % negativ = links, 0 = ganz unten
+                anchor=north east
+            }
+        ]
+            % grüner Kasten
+            \draw[fill=green!20, draw=green!80!black, thick] (0,0) rectangle (50,2);
+    
+            % gelber Kasten
+            \draw[fill=yellow!20, draw=yellow!80!black, thick] (50,0) rectangle (65,3);
+
+            % roter Kasten
+            \draw[fill=red!20, draw=red!80!black, thick] (65,3) rectangle (100,5);
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Graphische Darstellung des aktuell implementierten Ampelstatus (Feuchte in $\textrm{g} / \textrm{kg}$).}
+\end{figure}
+
+
+
+
+Es ist leicht zu erkennen, dass es bei dieser Implementierung oft vorkommen wird, dass der Ampelstatus nicht definiert ist. 
+

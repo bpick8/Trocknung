@@ -1,0 +1,156 @@
+\section{Ampelstatus optimiert}
+\subsection{Ansatz mit einer Lamé'schen Kurve}
+
+Ziel einer neuen Implementierung ist es, dass der Ampelstatus $A(rF_i, \Delta aF)$ immer definiert ist, wenn gültige Messwerte für die relative Feuchte und die Temperatur für Raumlauft und Prozessluft vorliegen. Die absolute Feuchte $aF$ wird nach \eqref{eq:implementierte_abs_Feuchte} brechnet.
+
+Ansatz:
+\begin{equation}
+    A(rF_i, \Delta aF) 
+    = 
+    \sqrt{\left(\frac{rF_i}{100}\right)^2 + \left(\frac{\Delta aF}{m}\right)^2}
+\end{equation}
+
+Der Parameter $m$ ist ein Gewichtungsfaktor, der die relative Bedeutung der Differenz der absoluten Feuchten $\Delta aF$ im Vergleich zur relativen Feuchte $rF_i$ steuert. Ein höherer Wert von $m$ würde die Differenz der absoluten Feuchten stärker gewichten, während ein niedrigerer Wert die relative Feuchte stärker betont. Der konkrte Wert von $m$ muss empirisch bestimmt werden. Es sollte ein sinnvolles Maximum von $\Delta aF$ sein (z.\ B. $m = 5\frac{\mathrm{g}}{\mathrm{m}^3}$).  
+
+Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewichtung der beiden Parameter:
+\begin{equation}
+    A(rF_i, \Delta aF, p) 
+    = 
+    \sqrt[p]{\left|\frac{rF_i}{100}\right|^{p}+\left|\frac{\Delta aF}{m}\right|^{p}}
+    \label{eq:lame_allgemein}
+\end{equation}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xmin=0, xmax=110,
+            ymin=0, ymax=6.3,
+            xlabel={$rF_i \left[\%\right]$}, ylabel={$\Delta aF \left[\frac{\mathrm{g}}{\mathrm{m}^3}\right]$},
+            %axis equal, % Verhindert Verzerrungen (wichtig für Kreise/Quadrate)
+            %grid=major,
+            %legend pos=outer north east
+            % Hier wird das x-Label nach links und unten verschoben:
+            x label style={
+                at={(axis description cs:1,-0.08)}, % 0 = ganz links, negativ = unterhalb
+                anchor=north west % Richtet den Text sauber aus
+            },
+            % optional fürs y-Label (falls das auch angepasst werden soll):
+            y label style={
+                at={(axis description cs:-0.05,1)}, % negativ = links, 0 = ganz unten
+                anchor=north east
+            }
+        ]
+            % grüne Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
+            % Da pgfmath Probleme mit negativen Basen hat, nutzen wir abs()
+            \addplot[
+                green, thick, samples=150, domain=0:90
+            ] (
+                {50 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
+                {2 * sign(sin(x)) * abs(sin(x))^(2/4)}
+            );
+            %\addlegendentry{$p = 4$}
+            
+            % gelbe Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
+            % Da pgfmath Probleme mit negativen Basen hat, nutzen wir abs()
+            \addplot[
+                yellow, thick, samples=150, domain=0:90
+            ] (
+                {65 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
+                {3 * sign(sin(x)) * abs(sin(x))^(2/4)}
+            );
+            %\addlegendentry{$p = 4$}
+
+            % rote Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
+            % Da pgfmath Probleme mit negativen Basen hat, nutzen wir abs()
+            \addplot[
+                red, thick, samples=150, domain=0:90
+            ] (
+                {100 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
+                {5 * sign(sin(x)) * abs(sin(x))^(2/4)}
+            );
+            %\addlegendentry{$p = 4$}
+            
+            % Punkt einzeichnen (Farbe je nach Wert manuell oder via Script steuerbar)
+            \fill[scale=1, green]  ( 5, 1  ) circle (2pt) node[above right] {( 5, 1)};
+            \fill[scale=1, yellow] (40, 2  ) circle (2pt) node[above right] {(40, 2)};
+            \fill[scale=1, red]    (80, 3  ) circle (2pt) node[above right] {(80, 3)};
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Visualisierung der Lamé'schen Kurve für Exponente $p = 4$.}
+\end{figure}
+
+
+\begin{tcolorbox}[
+    colback=blue!5!white,    % Hintergrundfarbe (5% Blau, 95% Weiß)
+    colframe=blue!75!black,  % Rahmen- und Titelfarbe
+    title=Idee,     % Titel des Kastens
+    fonttitle=\bfseries      % Fette Titelschrift
+]
+    Es wird eine Lamé`sche Kurve festgelegt für die gelbe Linie. 
+    \begin{itemize}
+        \item Alles was innerhalb ist, ist gelb oder grün
+        \item Parameter S ausrechnen, damit hat man einen kontinuierlichen Ampelstatus
+        \item rot als \glq maximal schlecht\grq muss festgelegt werden.
+        \item oder: maximal schlecht ist $S = 1$
+    \end{itemize}
+\end{tcolorbox}
+
+
+\begin{minted}[
+    bgcolor=gray!10,   % Grauer Hintergrundkasten
+    fontsize=\small,   % Angenehme Schriftgröße
+    breaklines         % Automatischer Zeilenumbruch
+]{python}  
+% grüne Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
+\addplot[green, thick, samples=150, domain=0:90] (
+    {50 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
+    {2 * sign(sin(x)) * abs(sin(x))^(2/4)}
+);
+\end{minted}
+
+Um zu bestimmen, ob ein Punkt $(x, y)$ innerhalb, auf oder außerhalb einer bestimmten Lamé'schen Kurve liegt, nutzt man direkt die Definitionsgleichung. Für eine zentrierte Standard-Lamé-Kurve mit den Halbachsen $a$ (Breite) und $b$ (Höhe) sowie dem Formparameter $p > 0$ lautet die Gleichung allgemein:
+\begin{equation}
+    \left|{}\frac{x}{a}\right|^{p}+\left|{}\frac{y}{b}\right|^{p}=1
+    \label{eq:lame_1}
+\end{equation}
+
+bzw. im Speziellen:
+\begin{equation}
+    S(rF_i, \Delta aF, a, b, p, m) 
+    =
+    \left|\frac{rF_i}{a \cdot 100}\right|^{p}+\left|\frac{\Delta aF}{b \cdot m}\right|^{p} 
+    \label{eq:lame_2}
+\end{equation}
+
+Anhand des Ergebnisses $S(rF_i, \Delta aF, a, b, p, m)$ gilt folgende Regel:
+\begin{itemize}
+    \item \(S < 1\): Der Punkt liegt innerhalb der Lamé'schen Kurve.
+    \item \(S = 1\): Der Punkt liegt exakt auf dem Rand der Kurve.
+    \item \(S > 1\): Der Punkt liegt außerhalb der Kurve.
+\end{itemize}
+
+Die Halbachsen $a$ (Breite) und $b$ (Höhe) sind die Parameter, mit denen der Ampelstatus bestimmt wird. Wenn  $S(rF_i, \Delta aF, p, m) < 1$ ist, dann der Trocknungstatus gegeben. Der höherwertigste Ampelstatus gilt.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Übersicht der Ampelstatus}      % Optional: Tabellenüberschrift
+    \label{tab:ampelstatus}                  % Optional: Label für Verweise
+    \begin{tabular}{lll}
+        \toprule
+        Ampelstatus & $a$  & $b$ \\
+        \midrule
+        grün  &   50     &  2 \\ \addlinespace 
+        gelb  &   65     &  3 \\ \addlinespace
+        rot   &   sonst  &   \\ \addlinespace
+        nicht definiert &                       &   \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+Die Parameter $a$, $b$, $p$ und $m$ sind empirisch zu bestimmen. 
+
+
+

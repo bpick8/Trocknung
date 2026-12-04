@@ -13,6 +13,7 @@
 \usepackage[T1]{fontenc} % Wichtig für korrekte Silbentrennung bei PostScript-Fonts
 \usepackage[ngerman]{babel} % Für deutsche Rechtschreibung und korrekte Silbentrennung 
 \usepackage{amsmath}
+\usepackage[most]{tcolorbox} % Lädt tcolorbox mit vielen nützlichen Optionen
 \usepackage{graphicx} % Zwingend erforderlich für Bilder
 \usepackage{setspace}
 \setstretch{1.14} % Skaliert den Zeilenabstand exakt um den Faktor 1,08
@@ -30,7 +31,7 @@
 \newcommand{\mytitle}{Berechnung des Trocknungsfortschritts aus den Messwerten relative Feuchte und Temperatur}
 \newcommand{\myshorttitle}{Berechnung des Trocknungsfortschritts}
 \newcommand{\myauthor}{Burkhard Pick}      % Autor(en) des Dokuments
-\newcommand{\myversion}{Version 0.2}              % Aktuelle Version
+\newcommand{\myversion}{Version 0.3}       % Aktuelle Version
 \newcommand{\mystatus}{Entwurf}            % Status: z.B. Entwurf, Review, Final
 \newcommand{\mydate}{\today}               %
 
@@ -119,11 +120,14 @@
 \tableofcontents % Automatisches Inhaltsverzeichnis
 
 \include{include_01_Berechnung_absFeuchte}
-\include{include_20_Exkurs_Tetens_Gleichung}
-\include{include_02_Berechnung_absFeuchte_Druck}
+\include{include_20_Exkurs_Herleitung_abs_Feuchte}
 \include{include_03_Dämmschichtrocknung}
-\include{include_04_Ampelstatus}
+\include{include_04_Ampelstatus_implementiert}
+\include{include_05_Ampelstatus_optimiert}
+\include{include_06_Ampelstatus_python_A.tex}
+\include{include_06_Ampelstatus_python_B.tex}
 \include{include_21_Exkurs_Lamesche_Kurve.tex}
+\include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
 
 \newpage
 % Hier wird das Literaturverzeichnis gedruckt:

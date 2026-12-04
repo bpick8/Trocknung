@@ -1,0 +1,132 @@
+\section{Exkurs: Herleitung der Berechnung der absoluten Feuchte}
+
+\subsection{Thermische Zustandsgleichung idealer Gase (allgemeine Gasgleichung)}
+Die thermische Zustandsgleichung idealer Gase, oft auch als \href{https://de.wikipedia.org/wiki/Thermische_Zustandsgleichung_idealer_Gase}{allgemeine Gasgleichung} bezeichnet, beschreibt den Zusammenhang zwischen den thermischen Zustandsgrößen Druck $p$, Volumen $V$, Temperatur $T$ und Stoffmenge $n$ eines idealen Gases (extensive Form).
+
+%Extensive Form:
+\begin{equation}
+    p \cdot V = n \cdot R_{m} \cdot T \label{eq:allgGasgleichungExt}
+\end{equation}
+
+%Intensive Form:
+%\begin{equation}
+%    p \cdot V_m = \cdot R_{m} \cdot T 
+%\end{equation}
+
+mit
+\begin{itemize}
+    \item  $p$: Druck $\mathrm{Pa} = \frac{\mathrm{N}}{\mathrm{m}^2} = \frac{J}{\mathrm{m} \cdot \mathrm{m}^2} = \frac{J}{\mathrm{m}^3}$ 
+    \item  $V$: Volumen in $\mathrm{m}^3$ 
+%    \item  $V_m = \frac{V}{n} = \frac{M}{\rho}$: molares Volumen 
+    \item  $n$: Stoffmenge in Mol 
+    \item  $R_{m}$: universelle (oder molare) Gaskonstante 8{,}31446261815324 $\frac{\mathrm{J}}{\mathrm{mol} \ \mathrm{K}}$ 
+    \item $T = \vartheta + 273,15\, \mathrm{K}$: Termodynamische Temperatur in Kelvin
+    \item  $\vartheta$: Termodynamische Temperatur in °C mit $T = 273{,}15 +  \vartheta$
+%    \item  $\rho$ : Dichte in $\frac{\mathrm{kg}}{\mathrm{m}^3}$
+\end{itemize} 
+
+Für die Stoffmenge $n$ gilt:
+\begin{equation}
+    n = \frac{m}{M}
+\end{equation}
+
+Mit 
+\begin{itemize}
+    \item $m$: Masse in $\mathrm{kg}$
+    \item $M$: molare Masse in $\frac{\mathrm{kg}}{\mathrm{mol}}$
+\end{itemize} 
+folgt aus \eqref{eq:allgGasgleichungExt} die intensive Form der allgemeinen Gasgleichung:
+
+\begin{equation}
+    p \cdot V = \frac{m}{M} \cdot R_{m} \cdot T \label{eq:allgGasgleichungInt}
+\end{equation}
+
+Mit der molaren Masse $M$ eines Gases kann die Spezifische Gaskonstante $R_s$ berechnet werden. Für Wasserdampf (\textit{vapor}) gilt mit der molaren Masse $M_v = 18{,}01528\, \frac{\mathrm{g}}{\mathrm{mol}}$:
+\begin{equation}
+    R_{\mathrm{v}} = \frac{R_m}{M_v} = 461{,}52\, \frac{\mathrm{J}}{\mathrm{kg}\,\mathrm{K}} 
+\end{equation}
+und es folgt aus \eqref{eq:allgGasgleichungInt} für Wasserdampf:
+\begin{equation}
+    p \cdot V = \frac{m}{M} \cdot R_{m} \cdot T 
+              = \frac{R_{m}}{M_v} \cdot m \cdot T
+              = R_{\mathrm{v}} \cdot m \cdot T
+\end{equation}  
+
+Daraus folgt für den Druck von Wasserdampf betrachtet als ideales Gas:
+\begin{equation}
+    p_{\mathrm{s}} = \frac{m}{V} \cdot R_{\mathrm{v}} \cdot T \label{eq:p_s}
+\end{equation}
+
+mit $\rho_{\mathrm{v}} = \frac{m}{V}$: Dichte von Wasserdampf in $\mathrm{kg} / {\mathrm{m}^3}$ (Dampfdichte des Wasserdampfs).
+
+
+Aus \eqref{eq:p_s} folgt:
+\begin{equation}
+    p_{\mathrm{s}} = \rho_{\mathrm{v}} \cdot R_{\mathrm{v}} \cdot T  \label{eq:p_s_2}
+\end{equation}
+
+
+\subsection{Sättigungsdampfdruck}
+
+Für ein Gemisch idealer Gase (hier trockene Luft und Wasserdampf) ist die Summe der Partialdrücke der einzelnen idealen Gase gleich dem Druck des Gemischs (Gesetz von Dalton). 
+
+Der Partialdruck des Wasserdampfs $e$ ist das Produkt der relativen Luftfeuchtigkeit $\varphi$ und dem Sättigungsdampfdruck $p_{\mathrm{s}}$ bei der jeweiligen Temperatur $T$:
+\begin{equation}
+    e = \varphi \cdot p_{\mathrm{s}}(T)
+\end{equation}
+
+Aus \eqref{eq:p_s_2} folgt für die Dampfdichte des Wasserdampfs:
+\begin{equation}
+    \rho_{\mathrm{v}} 
+    = \frac{p_{\mathrm{s}}}{R_{\mathrm{v}} \cdot T}
+    = \frac{\varphi \cdot p_{\mathrm{s}}(T)}{R_{\mathrm{v}} \cdot T}
+    \label{eq:Dampfdichte_Wasserdampf}
+\end{equation}
+
+mit
+\begin{itemize}
+    \item $\varphi$: relative Luftfeuchtigkeit im Wertebereich $[0 \dots  1]$
+    \item $p_{\mathrm{s}}(T)$:  Sättigungsdampfdruck in Pa abhängig von der Temperatur (\textit{saturation})
+    \item $R_{\mathrm{v}} = 461,52\, \frac{\mathrm{J}}{\mathrm{kg} \cdot \mathrm{K}}$: spezifische Gaskonstante für Wasserdampf (\textit{vapor})
+%    \item $T = T_{{}^\circ\mathrm{C}} + 273,15\, \mathrm{K}$ : Temperatur in Kelvin
+\end{itemize}
+
+
+\subsection{Tetens-Gleichung bzw. Magnus Gleichung}
+
+Der Sättigungsdampfdruck $p_s(T)$ aus \eqref{eq:p_s_2} kann mit der \href{https://www.chemie.de/lexikon/S%C3%A4ttigungsdampfdruck.html} {Tetens-Gleichung bzw. Magnus Gleichung} approximiert werden:
+\begin{equation}
+    p_s(\vartheta) = 611{,}2\, \mathrm{Pa} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12^\circ\mathrm{C}}}
+    \label{eq:tetens_1}
+\end{equation}
+wobei $\vartheta$ die Temperatur in °C angegeben ist.
+Es gilt: 
+\begin{itemize}
+    \item $-30\,{}^\circ\mathrm{C} \leq 70\,{}^\circ\mathrm{C}$
+    \item $p_s(\vartheta = 0\,{}^\circ\mathrm{C}) = 6{,}11213\;\mathrm{hPa} = 611{,}213\;\mathrm{Pa}$
+\end{itemize}
+
+Die Konstanten variieren in der Literatur, z.\ B.:
+\begin{equation}
+    p_\mathrm{s}(\vartheta) 
+    = 
+    611{,}153\, \mathrm{Pa} \cdot e^{\frac{22{,}4433 \cdot \vartheta}{\vartheta + 272{,}186^\circ\mathrm{C}}}
+    \label{eq:tetens_2}
+\end{equation}
+
+\subsection{Dampfdichte des Wasserdampfs}
+\eqref{eq:tetens_1} eingesetzt in \eqref{eq:Dampfdichte_Wasserdampf} ergibt für die Dampfdichte $\rho_\mathrm{v}$ des Wasserdampfs in $\mathrm{kg} / {\mathrm{m}^3}$:
+
+\begin{equation}
+    \rho_{\mathrm{v}} 
+%    = \frac{\varphi \cdot 611{,}153\, \mathrm{Pa} \cdot e^{\frac{22{,}4433 \cdot \vartheta}{\vartheta + 272{,}186^\circ\mathrm{C}}}}
+%           {R_{\mathrm{v}} \cdot T}
+    = \frac{\varphi \cdot 611{,}2\, \mathrm{Pa} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12^\circ\mathrm{C}}}}
+           {461,52\, \frac{\mathrm{J}}{\mathrm{kg} \cdot \mathrm{K}} \cdot (\vartheta + 273,15)\ \mathrm{K}}          
+    \label{eq:Dampfdichte_Wasserdampf_2}
+\end{equation}
+
+\eqref{eq:Dampfdichte_Wasserdampf_2} ist in Übereinstimmung mit \eqref{eq:implementierte_abs_Feuchte}, bei der die Dampflichte von $\mathrm{kg} / {\mathrm{m}^3}$ in $\mathrm{g} / {\mathrm{kg}}$ umzurechnen ist.
+
+
+
