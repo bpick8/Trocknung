@@ -14,7 +14,11 @@
 \usepackage[ngerman]{babel} % Für deutsche Rechtschreibung und korrekte Silbentrennung 
 \usepackage{amsmath}
 \usepackage[most]{tcolorbox} % Lädt tcolorbox mit vielen nützlichen Optionen
-\usepackage{graphicx} % Zwingend erforderlich für Bilder
+\usepackage{graphicx}
+\usepackage{pgf}
+\graphicspath{{plots/}} % Wichtig: Doppelte geschweifte Klammern und Schrägstrich am Ende
+\newcommand{\mathdefault}[1]{#1}
+
 \usepackage{setspace}
 \setstretch{1.14} % Skaliert den Zeilenabstand exakt um den Faktor 1,08
 \usepackage{booktabs}  % Für professionelle Tabellenlinien (\toprule, \midrule, \bottomrule)
@@ -31,7 +35,7 @@
 \newcommand{\mytitle}{Berechnung des Trocknungsfortschritts aus den Messwerten relative Feuchte und Temperatur}
 \newcommand{\myshorttitle}{Berechnung des Trocknungsfortschritts}
 \newcommand{\myauthor}{Burkhard Pick}      % Autor(en) des Dokuments
-\newcommand{\myversion}{Version 0.3}       % Aktuelle Version
+\newcommand{\myversion}{Version 0.2}       % Aktuelle Version
 \newcommand{\mystatus}{Entwurf}            % Status: z.B. Entwurf, Review, Final
 \newcommand{\mydate}{\today}               %
 
@@ -124,10 +128,9 @@
 \include{include_03_Dämmschichtrocknung}
 \include{include_04_Ampelstatus_implementiert}
 \include{include_05_Ampelstatus_optimiert}
-\include{include_06_Ampelstatus_python_A.tex}
-\include{include_06_Ampelstatus_python_B.tex}
 \include{include_21_Exkurs_Lamesche_Kurve.tex}
 \include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
+\include{include_99_offene_Punkte}
 
 \newpage
 % Hier wird das Literaturverzeichnis gedruckt:

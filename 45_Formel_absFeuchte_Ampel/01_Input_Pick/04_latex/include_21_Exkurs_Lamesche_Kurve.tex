@@ -1,4 +1,5 @@
-\section{Exlurs: Lamé'schen Kurve}
+\section{Exkurs: Lamé'schen Kurve}
+\subsection{Definition}
 
 Um einen Kreis schrittweise in ein Quadrat zu verwandeln, nutzt man die sogenannte Superellipse (auch Lamesche Kurve genannt) oder mathematisch gesprochen den Übergang zur $p$ Norm (auch Manhattan- oder Maximum-Metrik genannt).
 
@@ -70,4 +71,90 @@ Die modifizierte Formel für die Annäherung an ein Quadrat lautet:
 \end{equation}
 Für $p \to \infty$ konvergiert die Formel gegen die Maximum-Norm $R_\infty(x, y) = \max(|x|, |y|)$, welche gegen ein Quadrat konvergiert.
 
-\newpage
+\subsection{Halbachsen $a$ und $b$}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xmin=0, xmax=110,
+            ymin=0, ymax=6.3,
+            xlabel={$x$}, ylabel={$y$},
+            %axis equal, % Verhindert Verzerrungen (wichtig für Kreise/Quadrate)
+            %grid=major,
+            %legend pos=outer north east
+            % Hier wird das x-Label nach links und unten verschoben:
+            x label style={
+                at={(axis description cs:1,-0.08)}, % 0 = ganz links, negativ = unterhalb
+                anchor=north west % Richtet den Text sauber aus
+            },
+            % optional fürs y-Label (falls das auch angepasst werden soll):
+            y label style={
+                at={(axis description cs:-0.05,1)}, % negativ = links, 0 = ganz unten
+                anchor=north east
+            }
+        ]
+            % rote Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
+            % Da pgfmath Probleme mit negativen Basen hat, nutzen wir abs()
+            \addplot[
+                red, thick, samples=150, domain=0:90
+            ] (
+                {100 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
+                {4 * sign(sin(x)) * abs(sin(x))^(2/4)}
+            );
+            %\addlegendentry{$p = 4$}
+                     
+            
+            % Punkt einzeichnen (Farbe je nach Wert manuell oder via Script steuerbar)
+            \fill[scale=1, green]  (30, 1  ) circle (2pt) node[above right] {(30, 1)};
+            \fill[scale=1, yellow] (40, 2  ) circle (2pt) node[above right] {(40, 2)};
+            \fill[scale=1, red]    (80, 3  ) circle (2pt) node[above right] {(80, 3)};
+
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Visualisierung der Lamé'schen Kurve für Exponente $p = 4$.}
+\end{figure}
+
+\begin{equation}
+    S(x, y, a, b, p, m) 
+    =
+    \left|\frac{x}{a}\right|^{p}+\left|\frac{y}{b \cdot m}\right|^{p} 
+    \label{eq:Lame_S}
+\end{equation}
+
+Sei:
+\begin{itemize}
+    \item $a = 100$ (Halbachse in x-Richtung)
+    \item $b = 4$ (Halbachse in y-Richtung)
+    \item $m = 1$ (Skalierungsfaktor in y-Richtung)
+    \item $p = 4$ (Formparameter)   
+\end{itemize}
+
+
+\subsection{Fläche unter der Lamé-Kurve als Heatmap}
+
+Um die Fläche unter der Kurve als Heatmap (von 0 = Grün am Ursprung (0,0) bis 1 = Rot direkt auf der Kurve) darzustellen, nutzen wir die implizite Gleichung der Lamé-Kurve als Maß für die relative Nähe zur Kurve:
+
+\begin{equation}
+    z(x,y)=\left(\left(\frac{x}{a}\right)^{p}+\left(\frac{y}{m\cdot b}\right)^{p}\right)^{\frac{1}{p}}
+\end{equation}
+
+\begin{itemize}
+    \item Am Ursprung (0,0) ergibt das genau 0 (Grün).
+    \item Auf der Kurve selbst ergibt das genau 1 (Rot).
+    \item ausgeblendet, so dass die Heatmap exakt unter der Kurve abschließt.
+\end{itemize}
+
+Für den Farbverlauf von Grün nach Rot eignet sich die Colormap $\mathrm{RdYlGn_r}$ (umgekehrtes Rot-Gelb-Grün: 0 = Grün, 0.5 = Gelb, 1 = Rot) perfekt.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    % Hinweis: \input statt \include verwenden, da \include einen Seitenumbruch erzwingt
+    \input{plots/lame_kurve.pgf}
+    \caption{Lamé-Kurve im 1. Quadranten.}
+    \label{fig:lame_kurve}
+\end{figure}

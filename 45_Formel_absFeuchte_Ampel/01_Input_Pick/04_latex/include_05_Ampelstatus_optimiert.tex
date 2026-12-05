@@ -7,16 +7,16 @@ Ansatz:
 \begin{equation}
     A(rF_i, \Delta aF) 
     = 
-    \sqrt{\left(\frac{rF_i}{100}\right)^2 + \left(\frac{\Delta aF}{m}\right)^2}
+    \sqrt{\left(\frac{rF_i}{100}\right)^2 + \left(\Delta aF\right)^2}
 \end{equation}
 
-Der Parameter $m$ ist ein Gewichtungsfaktor, der die relative Bedeutung der Differenz der absoluten Feuchten $\Delta aF$ im Vergleich zur relativen Feuchte $rF_i$ steuert. Ein höherer Wert von $m$ würde die Differenz der absoluten Feuchten stärker gewichten, während ein niedrigerer Wert die relative Feuchte stärker betont. Der konkrte Wert von $m$ muss empirisch bestimmt werden. Es sollte ein sinnvolles Maximum von $\Delta aF$ sein (z.\ B. $m = 5\frac{\mathrm{g}}{\mathrm{m}^3}$).  
+Der Parameter $m$ ist ein Gewichtungsfaktor, der die relative Bedeutung der Differenz der absoluten Feuchten $\Delta aF$ im Vergleich zur relativen Feuchte $rF_i$ steuert. Ein höherer Wert von $m$ würde die Differenz der absoluten Feuchten stärker gewichten, während ein niedrigerer Wert die relative Feuchte stärker betont. 
 
 Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewichtung der beiden Parameter:
 \begin{equation}
     A(rF_i, \Delta aF, p) 
     = 
-    \sqrt[p]{\left|\frac{rF_i}{100}\right|^{p}+\left|\frac{\Delta aF}{m}\right|^{p}}
+    \sqrt[p]{\left|\frac{rF_i}{100}\right|^{p}+\left|\Delta aF\right|^{p}}
     \label{eq:lame_allgemein}
 \end{equation}
 
@@ -74,7 +74,7 @@ Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewich
             %\addlegendentry{$p = 4$}
             
             % Punkt einzeichnen (Farbe je nach Wert manuell oder via Script steuerbar)
-            \fill[scale=1, green]  ( 5, 1  ) circle (2pt) node[above right] {( 5, 1)};
+            \fill[scale=1, green]  (30, 1  ) circle (2pt) node[above right] {(30, 1)};
             \fill[scale=1, yellow] (40, 2  ) circle (2pt) node[above right] {(40, 2)};
             \fill[scale=1, red]    (80, 3  ) circle (2pt) node[above right] {(80, 3)};
 
@@ -114,7 +114,7 @@ Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewich
 
 Um zu bestimmen, ob ein Punkt $(x, y)$ innerhalb, auf oder außerhalb einer bestimmten Lamé'schen Kurve liegt, nutzt man direkt die Definitionsgleichung. Für eine zentrierte Standard-Lamé-Kurve mit den Halbachsen $a$ (Breite) und $b$ (Höhe) sowie dem Formparameter $p > 0$ lautet die Gleichung allgemein:
 \begin{equation}
-    \left|{}\frac{x}{a}\right|^{p}+\left|{}\frac{y}{b}\right|^{p}=1
+    \left|{}\frac{x}{a}\right|^{p}+\left|{}\frac{y}{b}\right|^{p} = 1
     \label{eq:lame_1}
 \end{equation}
 
@@ -122,7 +122,7 @@ bzw. im Speziellen:
 \begin{equation}
     S(rF_i, \Delta aF, a, b, p, m) 
     =
-    \left|\frac{rF_i}{a \cdot 100}\right|^{p}+\left|\frac{\Delta aF}{b \cdot m}\right|^{p} 
+    \left|\frac{rF_i}{a \cdot 100}\right|^{p}+\left|\frac{\Delta aF}{b}\right|^{p} 
     \label{eq:lame_2}
 \end{equation}
 
@@ -135,20 +135,6 @@ Anhand des Ergebnisses $S(rF_i, \Delta aF, a, b, p, m)$ gilt folgende Regel:
 
 Die Halbachsen $a$ (Breite) und $b$ (Höhe) sind die Parameter, mit denen der Ampelstatus bestimmt wird. Wenn  $S(rF_i, \Delta aF, p, m) < 1$ ist, dann der Trocknungstatus gegeben. Der höherwertigste Ampelstatus gilt.
 
-\begin{table}[htbp]
-    \centering
-    \caption{Übersicht der Ampelstatus}      % Optional: Tabellenüberschrift
-    \label{tab:ampelstatus}                  % Optional: Label für Verweise
-    \begin{tabular}{lll}
-        \toprule
-        Ampelstatus & $a$  & $b$ \\
-        \midrule
-        grün  &   50     &  2 \\ \addlinespace 
-        gelb  &   65     &  3 \\ \addlinespace
-        rot   &   sonst  &   \\ \addlinespace
-        nicht definiert &                       &   \\ \bottomrule
-    \end{tabular}
-\end{table}
 
 Die Parameter $a$, $b$, $p$ und $m$ sind empirisch zu bestimmen. 
 
