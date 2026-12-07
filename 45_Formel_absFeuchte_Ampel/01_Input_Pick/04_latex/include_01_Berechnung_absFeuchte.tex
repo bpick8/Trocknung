@@ -5,9 +5,9 @@
 Berechnung der absoluten Feuchte $aF$ aus gemessenen Werten:
 
 \begin{itemize}
-\item relative Feuchtigkeit: rF in Prozent im Wertebereich $[0 .. 100]$
-\item Temperatur: T in °C: 
-\item calcValue: absolute Feuchte aF in $\frac{\mathrm{g}}{\mathrm{kg}}$
+\item relative Feuchtigkeit: $rF$ in Prozent im Wertebereich $[0 .. 100]$
+\item Temperatur: $T$ in °C: 
+\item calcValue: absolute Feuchte $aF$ in $\frac{\mathrm{g}}{\mathrm{kg}}$
 \end{itemize}
 
 In der POLYGON App und in der Apama-Regel in der CoT wird die Berechnug der absoluten Feuchte $aF$ (bzw. \mintinline{java}{calcValue} ) in $\frac{\mathrm{g}}{\mathrm{kg}}$ wie folgt durchgeführt:
@@ -64,14 +64,3 @@ Damit ist diese Formel gültig für einen Druck von $101{,}3\, \text{Pa}$. Der D
 
 \eqref{eq:implementierte_abs_Feuchte} st in Übereinstimmung mit \eqref{eq:Dampfdichte_Wasserdampf_2}, bei der die Dampflichte in $\mathrm{kg} / {\mathrm{m}^3}$ berechnet wird.
 
-\subsection{Verminderter Druck in der Prozessluft}
-Bei der Dämmschichttrockung strömt die Raumluft durch die Dämmschicht und den Schlauch und verliert dabei Druck (Drosselung): 
-\begin{itemize}
-    \item Druck der Prozessluft sinkt
-    \item Volumen dehnt sich aus
-    \item Dichte sinkt
-    \item absolute Feuchte steigt
-    \item die Implementierte Formel gibt die absolute Feuchte der Prozessluft mit einem zu geringen Wert an.
-    \item Formel kann korrigiert werden 
-    \item Bewertung der Abweichung
-\end{itemize}

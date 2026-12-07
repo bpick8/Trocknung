@@ -20,8 +20,8 @@ mit
 %    \item  $V_m = \frac{V}{n} = \frac{M}{\rho}$: molares Volumen 
     \item  $n$: Stoffmenge in Mol 
     \item  $R_{m}$: universelle (oder molare) Gaskonstante 8{,}31446261815324 $\frac{\mathrm{J}}{\mathrm{mol} \ \mathrm{K}}$ 
-    \item $T = \vartheta + 273,15\, \mathrm{K}$: Termodynamische Temperatur in Kelvin
-    \item  $\vartheta$: Termodynamische Temperatur in °C mit $T = 273{,}15 +  \vartheta$
+    \item $T = \vartheta + 273,15\, \mathrm{K}$: Thermodynamische Temperatur in Kelvin
+    \item  $\vartheta$: Thermodynamische Temperatur in °C mit $T = 273{,}15 +  \vartheta$
 %    \item  $\rho$ : Dichte in $\frac{\mathrm{kg}}{\mathrm{m}^3}$
 \end{itemize} 
 
@@ -41,20 +41,20 @@ folgt aus \eqref{eq:allgGasgleichungExt} die intensive Form der allgemeinen Gasg
     p \cdot V = \frac{m}{M} \cdot R_{m} \cdot T \label{eq:allgGasgleichungInt}
 \end{equation}
 
-Mit der molaren Masse $M$ eines Gases kann die Spezifische Gaskonstante $R_s$ berechnet werden. Für Wasserdampf (\textit{vapor}) gilt mit der molaren Masse $M_v = 18{,}01528\, \frac{\mathrm{g}}{\mathrm{mol}}$:
+Mit der molaren Masse $M$ eines Gases kann die Spezifische Gaskonstante $R_\mathrm{v}$ berechnet werden. Für Wasserdampf (\textit{vapor}) gilt mit der molaren Masse $M_\mathrm{v} = 18{,}01528\, \frac{\mathrm{g}}{\mathrm{mol}}$:
 \begin{equation}
-    R_{\mathrm{v}} = \frac{R_m}{M_v} = 461{,}52\, \frac{\mathrm{J}}{\mathrm{kg}\,\mathrm{K}} 
+    R_{\mathrm{v}} = \frac{R_\mathrm{m}}{M_\mathrm{v}} = 461{,}52\, \frac{\mathrm{J}}{\mathrm{kg}\,\mathrm{K}} 
 \end{equation}
 und es folgt aus \eqref{eq:allgGasgleichungInt} für Wasserdampf:
 \begin{equation}
     p \cdot V = \frac{m}{M} \cdot R_{m} \cdot T 
-              = \frac{R_{m}}{M_v} \cdot m \cdot T
+              = \frac{R_{m}}{M_\mathrm{v}} \cdot m \cdot T
               = R_{\mathrm{v}} \cdot m \cdot T
 \end{equation}  
 
-Daraus folgt für den Druck von Wasserdampf betrachtet als ideales Gas:
+Daraus folgt für den Druck $R_{\mathrm{v}}$ von Wasserdampf betrachtet als ideales Gas:
 \begin{equation}
-    p_{\mathrm{s}} = \frac{m}{V} \cdot R_{\mathrm{v}} \cdot T \label{eq:p_s}
+    p_{\mathrm{v}} = \frac{m}{V} \cdot R_{\mathrm{v}} \cdot T \label{eq:p_s}
 \end{equation}
 
 mit $\rho_{\mathrm{v}} = \frac{m}{V}$: Dichte von Wasserdampf in $\mathrm{kg} / {\mathrm{m}^3}$ (Dampfdichte des Wasserdampfs).
@@ -62,7 +62,7 @@ mit $\rho_{\mathrm{v}} = \frac{m}{V}$: Dichte von Wasserdampf in $\mathrm{kg} / 
 
 Aus \eqref{eq:p_s} folgt:
 \begin{equation}
-    p_{\mathrm{s}} = \rho_{\mathrm{v}} \cdot R_{\mathrm{v}} \cdot T  \label{eq:p_s_2}
+    p_{\mathrm{v}} = \rho_{\mathrm{v}} \cdot R_{\mathrm{v}} \cdot T  \label{eq:p_s_2}
 \end{equation}
 
 
@@ -70,9 +70,10 @@ Aus \eqref{eq:p_s} folgt:
 
 Für ein Gemisch idealer Gase (hier trockene Luft und Wasserdampf) ist die Summe der Partialdrücke der einzelnen idealen Gase gleich dem Druck des Gemischs (Gesetz von Dalton). 
 
-Der Partialdruck des Wasserdampfs $e$ ist das Produkt der relativen Luftfeuchtigkeit $\varphi$ und dem Sättigungsdampfdruck $p_{\mathrm{s}}$ bei der jeweiligen Temperatur $T$:
+Der Partialdruck des Wasserdampfs $e = p_{\mathrm{v}}$ ist das Produkt der relativen Luftfeuchtigkeit $\varphi$ und dem Sättigungsdampfdruck $p_{\mathrm{s}}$ bei der jeweiligen Temperatur $T$:
 \begin{equation}
     e = \varphi \cdot p_{\mathrm{s}}(T)
+    \label{eq:Partialdruck}
 \end{equation}
 
 Aus \eqref{eq:p_s_2} folgt für die Dampfdichte des Wasserdampfs:
@@ -94,7 +95,7 @@ mit
 
 \subsection{Tetens-Gleichung bzw. Magnus Gleichung}
 
-Der Sättigungsdampfdruck $p_s(T)$ aus \eqref{eq:p_s_2} kann mit der \href{https://www.chemie.de/lexikon/S%C3%A4ttigungsdampfdruck.html} {Tetens-Gleichung bzw. Magnus Gleichung} approximiert werden:
+Der Sättigungsdampfdruck $p_s(T)$ aus \eqref{eq:p_s_2} (oder \eqref{eq:Partialdruck}) kann mit der \href{https://www.chemie.de/lexikon/S%C3%A4ttigungsdampfdruck.html} {Tetens-Gleichung bzw. Magnus Gleichung} approximiert werden:
 \begin{equation}
     p_s(\vartheta) = 611{,}2\, \mathrm{Pa} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12^\circ\mathrm{C}}}
     \label{eq:tetens_1}
