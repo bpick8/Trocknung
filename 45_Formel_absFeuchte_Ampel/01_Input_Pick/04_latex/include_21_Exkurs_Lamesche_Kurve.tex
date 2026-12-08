@@ -1,7 +1,8 @@
 \section{Exkurs: Lamé'schen Kurve}
+\label{sec:LamescheKurve}
 \subsection{Definition}
 
-Um einen Kreis schrittweise in ein Quadrat zu verwandeln, nutzt man die sogenannte Superellipse (auch Lamesche Kurve genannt) oder mathematisch gesprochen den Übergang zur $p$ Norm (auch Manhattan- oder Maximum-Metrik genannt).
+Um einen Kreis schrittweise in ein Quadrat zu verwandeln, nutzt man die sogenannte Superellipse (auch Lamé'schen Kurve genannt) oder mathematisch gesprochen den Übergang zur $p$ Norm (auch Manhattan- oder Maximum-Metrik genannt).
 
 Die modifizierte Formel lautet:
 \begin{equation}
@@ -13,12 +14,12 @@ Wenn man den Exponenten $p$ erhöht, flachen die Rundungen des Kreises immer wei
 
 Die mathematische Entwicklung
 \begin{itemize}
-    \item  $p = 2$ (Startwert): Das ist der klassische euklidische Abstand. Die Gleichung $R(x,y) = 1$ beschreibt einen Kreis.
+    \item  $p = 2$ (Startwert): Das ist der klassische euklidische Abstand. Die Gleichung $R_2(x,y) = 1$ beschreibt einen Kreis.
     \item  $p = 4, 8, 16 \dots$: Je größer $p$ wird, desto flacher werden die Kurvensegmente und desto schärfer werden die Ecken. Es entsteht ein \glqq Superkreis\grqq (Squircle).
-    \item  $p \to \infty$ (Grenzwert): Im Unendlichen wird die Formel zur Maximum-Metrik: $R(x, y) = \max(\vert{}x\vert{}, \vert{}y\vert{})$. Das Ergebnis ist ein Quadrat.
+    \item  $p \to \infty$ (Grenzwert): Im Unendlichen wird die Formel zur Maximum-Metrik: $R_\infty(x, y) = \max(\vert{}x\vert{}, \vert{}y\vert{})$. Das Ergebnis ist ein Quadrat.
 \end{itemize} 
 
-Hier ist die visuelle Transformation für verschiedene Werte von $p$:
+Die \autoref{fig:lame_kurve} zeigt die visuelle Transformation für verschiedene Werte von $p$:
 
 \begin{figure}[htbp]
     \centering
@@ -65,13 +66,10 @@ Hier ist die visuelle Transformation für verschiedene Werte von $p$:
 \end{figure}
 
 
-Die modifizierte Formel für die Annäherung an ein Quadrat lautet:
-\begin{equation}
-    R_p(x, y) = \sqrt[p]{|x|^p + |y|^p} \quad \text{mit } p \ge 2
-\end{equation}
-Für $p \to \infty$ konvergiert die Formel gegen die Maximum-Norm $R_\infty(x, y) = \max(|x|, |y|)$, welche gegen ein Quadrat konvergiert.
+\section{Lamé'schen Kurve mit den Halbachsen \texorpdfstring{$a$ und $b$}{a und b}}
 
-\subsection{Halbachsen \texorpdfstring{$a$ und $b$}}
+Die \autoref{fig:Kurve_Halbachsen} zeigt eine Lamé'sche Kurve mit den Halbachsen $a$ und $b$. 
+
 
 \begin{figure}[htbp]
     \centering
@@ -110,45 +108,43 @@ Für $p \to \infty$ konvergiert die Formel gegen die Maximum-Norm $R_\infty(x, y
             \fill[scale=1, green]  (30, 1  ) circle (2pt) node[above right] {(30, 1)};
             \fill[scale=1, yellow] (40, 2  ) circle (2pt) node[above right] {(40, 2)};
             \fill[scale=1, red]    (80, 3  ) circle (2pt) node[above right] {(80, 3)};
+            \fill[scale=1, cyan]   (80, 4  ) circle (2pt) node[above right] {(80, 4)};
 
         \end{axis}
     \end{tikzpicture}
     \caption{Visualisierung der Lamé'schen Kurve für Exponente $p = 4$.}
+    \label{fig:Kurve_Halbachsen}
 \end{figure}
 
 \begin{equation}
-    S(x, y, a, b, p, m) 
+    S(x, y, a, b, p) 
     =
-    \left|\frac{x}{a}\right|^{p}+\left|\frac{y}{b \cdot m}\right|^{p} 
+    \left|\frac{x}{a}\right|^{p}+\left|\frac{y}{b}\right|^{p} 
     \label{eq:Lame_S}
 \end{equation}
 
-Sei:
+Jeder Punkt$(x, y)$ mit $S(x, y, a, b, p) = 1$ liegt auf der Lamé'schen Kurve. Punkte mit $S > 1$ liegen außerhalb der Lamè'schen Kurve; Punkte mit $S > 1$ liegen unterhalb der Lamè'schen Kurve. 
+
+Sei hier:
 \begin{itemize}
     \item $a = 100$ (Halbachse in x-Richtung)
     \item $b = 4$ (Halbachse in y-Richtung)
-    \item $m = 1$ (Skalierungsfaktor in y-Richtung)
     \item $p = 4$ (Formparameter)   
 \end{itemize}
 
 
-\subsection{Fläche unter der Lamé-Kurve als Heatmap}
+\subsection{Fläche unter der Lamè'schen Kurve als Farbverlauf}
 
-Um die Fläche unter der Kurve als Heatmap (von 0 = Grün am Ursprung (0,0) bis 1 = Rot direkt auf der Kurve) darzustellen, nutzen wir die implizite Gleichung der Lamé-Kurve als Maß für die relative Nähe zur Kurve:
+Die Fläche unter der Lamè'schen Kurve wird als Farbverlauf für den Wert von $S$ dargestellt. Grün am Ursprung für $S = 0$ über gelb bis rot für $S=1$ auf der Lamè'schen Kurve.
 
+Berechnet werden die Punkte $(x, y)$ im Farbverlauf in Polarkoordinalen für den Paramer $t$ im Werte von $[0, \pi/2]$ mit
 \begin{equation}
-    z(x,y)=\left(\left(\frac{x}{a}\right)^{p}+\left(\frac{y}{m\cdot b}\right)^{p}\right)^{\frac{1}{p}}
+S(x, y, a, b, p) 
+=
+\left(a \cos^{\frac{2}{p}}(t),\, b \sin^{\frac{2}{p}}(t)\right)
+% (a * (cos(t) ** (2 / p)), b * (sin(t) ** (2 / p)))
+\label{eq:polar_lame}
 \end{equation}
-
-\begin{itemize}
-    \item Am Ursprung (0,0) ergibt das genau 0 (Grün).
-    \item Auf der Kurve selbst ergibt das genau 1 (Rot).
-    \item ausgeblendet, so dass die Heatmap exakt unter der Kurve abschließt.
-\end{itemize}
-
-Für den Farbverlauf von Grün nach Rot eignet sich die Colormap $\mathrm{RdYlGn_r}$ (umgekehrtes Rot-Gelb-Grün: 0 = Grün, 0.5 = Gelb, 1 = Rot) perfekt.
-
-
 
 \begin{figure}[htbp]
     \centering
@@ -157,3 +153,5 @@ Für den Farbverlauf von Grün nach Rot eignet sich die Colormap $\mathrm{RdYlGn
     \caption{Lamé-Kurve im 1. Quadranten.}
     \label{fig:lame_kurve}
 \end{figure}
+
+Die \autoref{fig:lame_kurve} zeigt den Farbverlauf für $0 \leq S(x, y, a, b, p)  \leq 1$. Die getrichelten Linien zeigen Punkte für $S$ mit einem bestimmten Wert.

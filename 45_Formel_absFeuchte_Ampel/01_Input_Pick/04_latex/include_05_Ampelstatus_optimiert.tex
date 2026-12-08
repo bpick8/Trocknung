@@ -3,22 +3,16 @@
 
 Ziel einer neuen Implementierung ist es, dass der Ampelstatus $A(rF_i, \Delta aF)$ immer definiert ist, wenn gültige Messwerte für die relative Feuchte und die Temperatur für Raumlauft und Prozessluft vorliegen. Die absolute Feuchte $aF$ wird nach \eqref{eq:implementierte_abs_Feuchte} brechnet.
 
-Ansatz:
-\begin{equation}
-    A(rF_i, \Delta aF) 
-    = 
-    \sqrt{\left(\frac{rF_i}{100}\right)^2 + \left(\Delta aF\right)^2}
-\end{equation}
+Der Ansatz ist die Aufteilung der durch $rF_i$ und $\Delta aF$ aufgespannten Fläche für den Ampelstatus in Bereiche, die durch eine Lamè'sche Kurve beschreiben werden (siehe \autoref{sec:LamescheKurve}).
 
-Der Parameter $m$ ist ein Gewichtungsfaktor, der die relative Bedeutung der Differenz der absoluten Feuchten $\Delta aF$ im Vergleich zur relativen Feuchte $rF_i$ steuert. Ein höherer Wert von $m$ würde die Differenz der absoluten Feuchten stärker gewichten, während ein niedrigerer Wert die relative Feuchte stärker betont. 
-
-Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewichtung der beiden Parameter:
 \begin{equation}
-    A(rF_i, \Delta aF, p) 
+    S(rF_i, \Delta aF, p) 
     = 
     \sqrt[p]{\left|\frac{rF_i}{100}\right|^{p}+\left|\Delta aF\right|^{p}}
     \label{eq:lame_allgemein}
 \end{equation}
+
+Die \autoref{fig:VisualisierungLame} zeigt die Bereiche für die in \autoref{tab:optAmpelWerte} angegebenen Werte für den Ampelstatus. Für gültige Werte von $aF$ und $ \Delta aF$ gibt es keine undefinierten Bereiche. 
 
 
 \begin{figure}[htbp]
@@ -81,62 +75,38 @@ Modifikation mit einer Lamé'schen Kurve (Superellipse) für eine bessere Gewich
         \end{axis}
     \end{tikzpicture}
     \caption{Visualisierung der Lamé'schen Kurve für Exponente $p = 4$.}
+    \label{fig:VisualisierungLame}
 \end{figure}
 
+
+\begin{table}[htbp]
+    \centering
+    \caption{Optimierter Ampelstatus} 
+    \label{tab:ampelstatus_optimiert} 
+    \begin{tabular}{lll}
+        \toprule
+        Status & $S(rF_i, \Delta aF, p)$   \\
+        \midrule
+        Rot  & $0,65 < S \leq 1$  \\ \addlinespace 
+        Rot  & $S > 1$              \\ \addlinespace 
+        Gelb & $0,45 < S \leq 0,65$  \\ \addlinespace 
+        Grün & $0 \leq S \leq 0,45$ \\ \addlinespace 
+        & \\ \addlinespace 
+    \end{tabular}
+    \label{tab:optAmpelWerte}
+\end{table}
+
+Die Parameter für die Halbachsen $a$ und $b$ müssen empirisch bestimmt werden. Die Halbachse $a$ repräsentiert die relative Feuchte der Prozessluft $rF_i$ im Wertebereich von $[0 \ldots 1]$ und hat damit den Werte $a = 100$. Die Halbachse $b$ repäsentiert die Differenz der absoluten Feuchten $\Delta aF$, deren minimalter Werte $0$ ist. Ein sinnvoller maximaler Wert muss empirisch bestimmt werden. Hier wird $\Delta aF = 4$ angenommen. Damit ist $b = 4$. 
+
+
+\subsection{Visualisierung mit Testdaten einer Dämmschichtrocknung}
 
 \begin{tcolorbox}[
     colback=blue!5!white,    % Hintergrundfarbe (5% Blau, 95% Weiß)
     colframe=blue!75!black,  % Rahmen- und Titelfarbe
-    title=Idee,     % Titel des Kastens
+    title=Offener Punkt,     % Titel des Kastens
     fonttitle=\bfseries      % Fette Titelschrift
 ]
-    Es wird eine Lamé`sche Kurve festgelegt für die gelbe Linie. 
-    \begin{itemize}
-        \item Alles was innerhalb ist, ist gelb oder grün
-        \item Parameter S ausrechnen, damit hat man einen kontinuierlichen Ampelstatus
-        \item rot als \glq maximal schlecht\grq muss festgelegt werden.
-        \item oder: maximal schlecht ist $S = 1$
-    \end{itemize}
+    Testdaten von Steffen Hegemann, POLYGON visualisieren.
 \end{tcolorbox}
-
-
-\begin{minted}[
-    bgcolor=gray!10,   % Grauer Hintergrundkasten
-    fontsize=\small,   % Angenehme Schriftgröße
-    breaklines         % Automatischer Zeilenumbruch
-]{python}  
-% grüne Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
-\addplot[green, thick, samples=150, domain=0:90] (
-    {50 * sign(cos(x)) * abs(cos(x))^(2/4)}, 
-    {2 * sign(sin(x)) * abs(sin(x))^(2/4)}
-);
-\end{minted}
-
-Um zu bestimmen, ob ein Punkt $(x, y)$ innerhalb, auf oder außerhalb einer bestimmten Lamé'schen Kurve liegt, nutzt man direkt die Definitionsgleichung. Für eine zentrierte Standard-Lamé-Kurve mit den Halbachsen $a$ (Breite) und $b$ (Höhe) sowie dem Formparameter $p > 0$ lautet die Gleichung allgemein:
-\begin{equation}
-    \left|{}\frac{x}{a}\right|^{p}+\left|{}\frac{y}{b}\right|^{p} = 1
-    \label{eq:lame_1}
-\end{equation}
-
-bzw. im Speziellen:
-\begin{equation}
-    S(rF_i, \Delta aF, a, b, p, m) 
-    =
-    \left|\frac{rF_i}{a \cdot 100}\right|^{p}+\left|\frac{\Delta aF}{b}\right|^{p} 
-    \label{eq:lame_2}
-\end{equation}
-
-Anhand des Ergebnisses $S(rF_i, \Delta aF, a, b, p, m)$ gilt folgende Regel:
-\begin{itemize}
-    \item \(S < 1\): Der Punkt liegt innerhalb der Lamé'schen Kurve.
-    \item \(S = 1\): Der Punkt liegt exakt auf dem Rand der Kurve.
-    \item \(S > 1\): Der Punkt liegt außerhalb der Kurve.
-\end{itemize}
-
-Die Halbachsen $a$ (Breite) und $b$ (Höhe) sind die Parameter, mit denen der Ampelstatus bestimmt wird. Wenn  $S(rF_i, \Delta aF, p, m) < 1$ ist, dann der Trocknungstatus gegeben. Der höherwertigste Ampelstatus gilt.
-
-
-Die Parameter $a$, $b$, $p$ und $m$ sind empirisch zu bestimmen. 
-
-
 

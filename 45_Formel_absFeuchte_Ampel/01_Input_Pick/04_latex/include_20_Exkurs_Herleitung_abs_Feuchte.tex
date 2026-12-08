@@ -95,16 +95,17 @@ mit
 
 \subsection{Tetens-Gleichung bzw. Magnus Gleichung}
 
-Der Sättigungsdampfdruck $p_s(T)$ aus \eqref{eq:p_s_2} (oder \eqref{eq:Partialdruck}) kann mit der \href{https://www.chemie.de/lexikon/S%C3%A4ttigungsdampfdruck.html} {Tetens-Gleichung bzw. Magnus Gleichung} approximiert werden:
+Der Sättigungsdampfdruck $p_s(T)$ aus \eqref{eq:Partialdruck} bzw \eqref{eq:Dampfdichte_Wasserdampf} kann mit der \href{https://www.chemie.de/lexikon/S%C3%A4ttigungsdampfdruck.html} {Tetens-Gleichung bzw. Magnus Gleichung} approximiert werden:
 \begin{equation}
-    p_s(\vartheta) = 611{,}2\, \mathrm{Pa} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12^\circ\mathrm{C}}}
+    p_{\mathrm{s}}(\vartheta) = 611{,}2\, \mathrm{Pa} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12^\circ\mathrm{C}}}
     \label{eq:tetens_1}
 \end{equation}
+
 wobei $\vartheta$ die Temperatur in °C angegeben ist.
 Es gilt: 
 \begin{itemize}
-    \item $-30\,{}^\circ\mathrm{C} \leq 70\,{}^\circ\mathrm{C}$
-    \item $p_s(\vartheta = 0\,{}^\circ\mathrm{C}) = 6{,}11213\;\mathrm{hPa} = 611{,}213\;\mathrm{Pa}$
+    \item Temperaturbereich $-30\,{}^\circ\mathrm{C} \leq \vartheta \leq 70\,{}^\circ\mathrm{C}$
+    \item $p_{\mathrm{s}}(\vartheta = 0\,{}^\circ\mathrm{C}) = 6{,}11213\;\mathrm{hPa} = 611{,}213\;\mathrm{Pa}$
 \end{itemize}
 
 Die Konstanten variieren in der Literatur, z.\ B.:
@@ -127,7 +128,7 @@ Die Konstanten variieren in der Literatur, z.\ B.:
     \label{eq:Dampfdichte_Wasserdampf_2}
 \end{equation}
 
-\eqref{eq:Dampfdichte_Wasserdampf_2} ist in Übereinstimmung mit \eqref{eq:implementierte_abs_Feuchte}, bei der die Dampflichte von $\mathrm{kg} / {\mathrm{m}^3}$ in $\mathrm{g} / {\mathrm{kg}}$ umzurechnen ist.
+%\eqref{eq:Dampfdichte_Wasserdampf_2} ist in Übereinstimmung mit \eqref{eq:implementierte_abs_Feuchte}, bei der die Dampflichte von $\mathrm{kg} / {\mathrm{m}^3}$ in $\mathrm{g} / {\mathrm{kg}}$ umzurechnen ist.
 
-
+Die Dampfdichte $\rho_\mathrm{v}$ des Wasserdampfs ist in Übereinstimmung mit \eqref{eq:implementierte_abs_Feuchte} und entspricht der absoluten Feuchte und kann von der Einheit $\mathrm{kg} / {\mathrm{m}^3}$ in $\mathrm{g} / {\mathrm{kg}}$ umgerechnet werden,, in dem durch die Dichte trockener Luft geteilt wird. 
 

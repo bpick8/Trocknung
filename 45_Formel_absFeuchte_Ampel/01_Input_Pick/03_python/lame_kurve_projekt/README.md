@@ -48,7 +48,7 @@ Dieses Projekt berechnet die Fläche einer Lamé-Kurve (Superellipse) und export
 
 Passe bei Bedarf die Parameter in `config/parameters.json` an und starte das Hauptprogramm:
 ```bash
-python src/main.py
+python main.py
 ```
 Die fertigen Grafiken werden im Ordner `output/plots/` gespeichert.
 
