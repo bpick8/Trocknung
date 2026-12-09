@@ -87,8 +87,7 @@ Die \autoref{fig:VisualisierungLame} zeigt die Bereiche für die in \autoref{tab
         \toprule
         Status & $S(rF_i, \Delta aF, p)$   \\
         \midrule
-        Rot  & $0,65 < S \leq 1$  \\ \addlinespace 
-        Rot  & $S > 1$              \\ \addlinespace 
+        Rot  & $S \leq 0,65$  \\ \addlinespace 
         Gelb & $0,45 < S \leq 0,65$  \\ \addlinespace 
         Grün & $0 \leq S \leq 0,45$ \\ \addlinespace 
         & \\ \addlinespace 
@@ -100,13 +99,13 @@ Die Parameter für die Halbachsen $a$ und $b$ müssen empirisch bestimmt werden.
 
 
 \subsection{Visualisierung mit Testdaten einer Dämmschichtrocknung}
+Die \autoref{fig:testdaten_Daemmschicht} zeigt die Visualisierung von Testdaten einer Dämmschichtrocknung. 
 
-\begin{tcolorbox}[
-    colback=blue!5!white,    % Hintergrundfarbe (5% Blau, 95% Weiß)
-    colframe=blue!75!black,  % Rahmen- und Titelfarbe
-    title=Offener Punkt,     % Titel des Kastens
-    fonttitle=\bfseries      % Fette Titelschrift
-]
-    Testdaten von Steffen Hegemann, POLYGON visualisieren.
-\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{./plots/Messdaten.png}
+    \caption{Visualisierung der Testdaten einer Dämmschichtrocknung.}
+    \label{fig:testdaten_Daemmschicht}
+\end{figure}
+
 
