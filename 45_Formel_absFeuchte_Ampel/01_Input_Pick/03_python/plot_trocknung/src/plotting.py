@@ -48,13 +48,17 @@ def plot_S(
             df["rFi"],
             df["delta"],
             c=time_num,
-            cmap="viridis_r",          # Kontrastreiche Farbskala (z. B. viridis, plasma, cool)
+            #cmap="viridis_r",          # Kontrastreiche Farbskala (z. B. viridis, plasma, cool)
+            cmap="Blues",
             edgecolor="black",       # Dunkler Rand hebt die Punkte gut vom Hintergrund ab
             linewidth=0.4,
             s=25,
             label="Messpunkte",
             zorder=5,
         )
+
+        # Dünne Linie im Hintergrund zeichnen
+        #ax.plot(df["rFi"], df["delta"], color="gray", linewidth=0.8, alpha=0.5, zorder=1)
 
         # Zweite Farbskala (Colorbar) für den Zeitverlauf hinzufügen
         cbar_time = fig.colorbar(scatter, ax=ax, pad=0.02)

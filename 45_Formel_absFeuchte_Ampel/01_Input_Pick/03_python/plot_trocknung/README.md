@@ -18,5 +18,12 @@ python -m pip install -r requirements.txt
 ````
 
 ````powershell
+.\venv\Scripts\Activate.ps1
+python -m pip install --proxy http://sia-lb.telekom.de:8080 -r requirements.txt
+````
+
+
+
+````powershell
 python main.py
 ````

@@ -12,6 +12,9 @@ def main() -> None:
     # CSV verarbeiten (bei Bedarf sep=";" anpassen)
     df = process_csv(input_file, sep=";")
 
+    # Behält nur die geraden Zeilen (Index 1, 3, 5, ...)
+    df = df.iloc[1::3]
+
     #print("Berechnete Werte (erste 5 Zeilen):")
     #print(df[["Timestamp","aFi", "aFa", "delta", "ampel"]].head())
 
