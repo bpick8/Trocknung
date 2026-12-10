@@ -1,0 +1,123 @@
+\section{Lamé'schen Kurve mit den Halbachsen \texorpdfstring{$a$ und $b$}{a und b}}
+
+Die \autoref{fig:Kurve_Halbachsen} zeigt eine Lamé'sche Kurve mit den Halbachsen $a$ und $b$. 
+
+\begin{figure}[htbp]
+    \centering
+\begin{tikzpicture}
+    \begin{axis}[
+        view={0}{90}, % Flache 2D-Draufsicht auf den 3D-Plot
+        axis lines=middle,
+        axis on top,
+        xmin=0, xmax=110,
+        ymin=0, ymax=6.3,
+        xlabel={$x$}, ylabel={$y$},
+        x label style={
+            at={(axis description cs:1,-0.08)},
+            anchor=north west
+        },
+        y label style={
+            at={(axis description cs:-0.05,1)},
+            anchor=north east
+        },
+        % Farbskala (Colorbar) von 0 (Grün) bis 1 (Rot)
+        colorbar,
+        point meta min=0,
+        point meta max=1,
+        colormap={gruenrot}{
+            color(0cm)=(green!80!black);
+            color(1cm)=(yellow);
+            color(2cm)=(red!90!black)
+        },
+    ]
+        % 1. Heatmap als 3D-Oberfläche in Draufsicht (\addplot3 statt \addplot!)
+        \addplot3[
+            surf,
+            shader=interp,
+            domain=0:100,
+            domain y=0:6,
+            samples=45,
+            samples y=45
+        ] {min((x/100)^4 + (y/4)^4, 1)};
+        %
+        % 2. Lamé-Kurve (p = 4) -> bleibt ein normaler 2D-Plot (\addplot)
+        \addplot[
+            black, very thick, samples=150, domain=0:90
+        ] (
+            {100 * sign(cos(x)) * abs(cos(x))^(0.5)}, 
+            {4   * sign(sin(x)) * abs(sin(x))^(0.5)}
+        );
+        %
+        % 3. Punkte einzeichnen
+        \fill[black] (84.09, 3.3636) circle (2pt) node[above right, fill=white, fill opacity=0.7, text opacity=1, inner sep=1pt] {$(\frac{100}{\sqrt[4]{2}}, \frac{4}{\sqrt[4]{2}})$};
+        \fill[blue]  (53, 1.3)       circle (2pt) node[above right] {$S(53, 1.3)$};
+    \end{axis}
+\end{tikzpicture}
+
+    \caption{Visualisierung der Lamé'schen Kurve für Exponente $p = 4$ mit Heatmap für $S(x,y)$.}
+    \label{fig:Kurve_Halbachsen}
+\end{figure}
+
+
+
+
+Darstellung in Polarkoordinaten für $0 \leq t \leq \frac\pi4$:
+
+\begin{equation}
+    (x, y)
+    =
+    \left(
+        a \cdot \cos^\frac2p(t), b * \sin^\frac2p(t)
+    \right)
+    \label{eq:Polar_Lame}
+\end{equation}
+
+
+Für einen Punkt $S(x, y, a=100, b=4, p=4)$  folgt aus \autoref{eq:Polar_Lame}:
+
+\begin{equation}
+    S^p(x, y, a=100, b=4, p=4) 
+    =
+    \left|\frac{x}{a}\right|^{p}+\left|\frac{y}{b}\right|^{p} 
+    \label{eq:Lame_S}
+\end{equation}
+
+\begin{equation}
+    S^p(x, y, a, b, p) 
+    =
+    \left|\frac{x}{a}\right|^{p}+\left|\frac{y}{b}\right|^{p} 
+    \label{eq:Lame_S}
+\end{equation}
+
+Jeder Punkt$(x, y)$ mit $S^p(x, y, a, b, p) = 1$ liegt auf der Lamé'schen Kurve. Punkte mit $S > 1$ liegen außerhalb der Lamè'schen Kurve; Punkte mit $S > 1$ liegen unterhalb der Lamè'schen Kurve. 
+
+Sei hier:
+\begin{itemize}
+    \item $a = 100$ (Halbachse in x-Richtung)
+    \item $b = 4$ (Halbachse in y-Richtung)
+    \item $p = 4$ (Formparameter)   
+\end{itemize}
+
+
+\subsection{Fläche unter der Lamè'schen Kurve als Farbverlauf}
+
+Die Fläche unter der Lamé'schen Kurve wird als Farbverlauf für den Wert von $S$ dargestellt. Grün am Ursprung für $S = 0$ über gelb bis rot für $S=1$ auf der Lamé'schen Kurve.
+
+Berechnet werden die Punkte $(x, y)$ im Farbverlauf in Polarkoordinalen für den Paramer $t$ im Werte von $[0, \pi/2]$ mit
+\begin{equation}
+S(x, y, a, b, p) 
+=
+\left(a \cos^{\frac{2}{p}}(t),\, b \sin^{\frac{2}{p}}(t)\right)
+% (a * (cos(t) ** (2 / p)), b * (sin(t) ** (2 / p)))     
+\label{eq:polar_lame}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    % Hinweis: \input statt \include verwenden, da \include einen Seitenumbruch erzwingt
+    \input{plots/lame_kurve.pgf}
+    \caption{Lamé-Kurve im 1. Quadranten.}
+    \label{fig:lame_kurve}
+\end{figure}
+
+Die \autoref{fig:lame_kurve} zeigt den Farbverlauf für $0 \leq S(x, y, a, b, p)  \leq 1$. Die getrichelten Linien zeigen Punkte für $S$ mit einem bestimmten Wert.
