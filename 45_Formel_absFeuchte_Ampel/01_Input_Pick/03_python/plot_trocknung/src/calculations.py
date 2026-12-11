@@ -32,4 +32,7 @@ def S(
     p: int | float = 4,
 ) -> float | np.ndarray| pd.Series:
     """Berechnet den Ampel-Kennwert S."""
-    return np.power( np.power(rFi / 100.0, p) + np.power(delta / 6, p), 1.0 / p) 
+    return np.power( 
+        np.power(rFi / 100.0, p) + np.power(delta / 6, p), 
+        1.0 / p
+        ) 

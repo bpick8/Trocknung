@@ -83,7 +83,7 @@
 \lofoot{\today} % links auf ungeraden Seiten (innen)
 \cfoot{\myversion}
 
-\usepackage{minted} % Das mächtige Paket für echtes Syntax-Highlighting
+
 
 % ==========================================
 % LITERATURVERZEICHNIS MIT BIBLATEX
@@ -96,6 +96,7 @@
 ]{biblatex}
 \addbibresource{literatur.bib} % Lädt deine erstellte .bib-Datei
 
+\usepackage{minted} % Das mächtige Paket für echtes Syntax-Highlighting
 \usemintedstyle{xcode} % Markdown-Theme z.B. github, monokai, vs, xcode
 
 \title{\mytitle}
@@ -125,14 +126,14 @@
 
 \include{include_01_Berechnung_absFeuchte}
 \include{include_20_Exkurs_Herleitung_abs_Feuchte}
-%\include{include_03_Dämmschichtrocknung}
+\include{include_03_Dämmschichtrocknung}
 \include{include_04_Ampelstatus_implementiert}
 \include{include_21_Exkurs_Lamesche_Kurve.tex}
-%\include{include_97_Exkurs_Kreis.tex}
+\include{include_97_Exkurs_Kreis.tex}
 \include{include_05_LamescheKurve_Halbachsen}
 \include{include_06_Ampelstatus_optimiert}
-%\include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
-%\include{include_98_offene_Punkte}
+\include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
+\include{include_98_offene_Punkte}
 
 \newpage
 % Hier wird das Literaturverzeichnis gedruckt:
