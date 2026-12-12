@@ -35,7 +35,7 @@
             % rote Lamé-Kurve (p = 4) -> Exponent 2/4 = 0.5
             % Da pgfmath Probleme mit negativen Basen hat, nutzen wir abs()
             \addplot[
-                darkgreen, thick, samples=150, domain=0:90
+                green, thick, samples=150, domain=0:90
             ] (
                 {1 * sign(cos(x)) * abs(cos(x))^(0.5)}, 
                 {1 * sign(sin(x)) * abs(sin(x))^(0.5)}
