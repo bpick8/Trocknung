@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+ <svg xmlns="http://www.w3.org/2000/svg"
+ width="500"
+ height="500"
+ version="1.1">
+<g
+ id="all"
+ transform="translate(-20,20)">
+<rect
+ x="75"
+ y="25"
+ width="400"
+ height="400"
+ fill="#eee"/>
+<path
+ id="solid"
+ fill="#c0c0c0"
+ stroke="none"
+ d="m 75,365 Q105,345 120,330 C120,120 200,95 330,79 Q410,73 475,75 L475,25 L75,25 z"/>
+<path
+ id="liquid"
+ fill="#d2d2d2"
+ stroke="none"
+ d="m 120,330 C120,120 200,95 330,79 L330,230 Q180,310 120,330"/>
+<path
+ id="critical"
+ fill="#e1e1e1"
+ stroke="none"
+ d="m 330,230 L330,79 Q410,73 475,75 L475,230 z"/>
+<path
+ id="Louter"
+ fill="none"
+ stroke-width="1"
+ stroke="black"
+ d="m 75,10 0,415 415,0"/>
+<path
+ id="Ls-l-g"
+ fill="none"
+ stroke-width="1"
+ stroke="black"
+ d="m 75,365 Q105,345 120,330 Q180,310 330,230"/>
+<path
+ id="Ls-l-oc"
+ fill="none"
+ stroke-width="1"
+ stroke="black"
+ d="M120,330 C120,120 200,95 330,79 Q410,73 475,75"/>
+<path
+ id="arrow1"
+ fill="black"
+ stroke="none"
+ d="m 75,15 L80,18 L75,5 L70,18 z"/>
+<path
+ id="arrow2"
+ fill="black"
+ stroke="none"
+ d="m 485,425 L482,430 L495,425 L482,420 z"/>
+<path
+ id="Lcritical"
+ fill="none"
+ stroke-width="0.5"
+ stroke="black"
+ stroke-dasharray="3,3"
+ d="M 330,79 330,230 475,230"/>
+<path
+ id="Al-s-g"
+ style="stroke-width:2px;stroke:blue;fill:none"
+ d="m 135,280 C80,315 80,345 120,361"/>
+<path
+ id="arrow3"
+ style="fill:blue;stroke:none"
+ d="m 118,360 L115,365 L128,360 L115,355 z"
+ transform="rotate(25,118,360)"/>
+<path
+ id="Al-g"
+ style="stroke-width:2px;stroke:#00ff00;fill:none"
+ d="m 200,260 Q210,285 231,301"/>
+<path
+ id="arrow4"
+ style="fill:#00ff00;stroke:none"
+ d="m 230,300 L227,305 L240,300 L227,295 z"
+ transform="rotate(40,230,300)"/>
+<path
+ id="Al-oc-g"
+ style="stroke-width:2px;stroke:red;fill:none"
+ d="m 310,205 C380,200 380,210 359,268"/>
+<path
+ id="arrow5"
+ style="fill:red;stroke:none"
+ d="m 360,265 L357,270 L370,265 L357,260 z"
+ transform="rotate(110,360,265)"/>
+<circle
+ id="Ptriple"
+ cx="120"
+ cy="330"
+ r="5"/>
+<circle
+ id="Pcritical"
+ cx="330"
+ cy="230"
+ r="5"/>
+<g
+  id="texts"
+  style="fill:black;stroke:none;font-size:18px;font-family:sans-serif">
+ <text
+   x="132"
+   y="370"
+   style="fill:blue;font-size:14px;font-weight:bold">Gefriertrocknung</text>
+ <text
+   x="230"
+   y="322"
+   style="fill:#00ff00;font-size:14px;font-weight:bold">Verdampfung</text>
+ <text
+   x="365"
+   y="285"
+   style="fill:red;font-size:14px;font-weight:bold">
+   <tspan
+    x="365"
+    y="285">überkritische</tspan>
+   <tspan
+    x="365"
+    y="302">Trocknung</tspan></text>
+ <text
+   x="130"
+   y="80">Feststoff</text>
+ <text
+   x="180"
+   y="195">Flüssigkeit</text>
+ <text
+   x="130"
+   y="340"
+   style="font-style:italic;font-size:15px">Tripelpunkt</text>
+ <text
+   x="338"
+   y="250"
+   style="font-style:italic;font-size:15px">kritischer Punkt</text>
+ <text
+   x="340"
+   y="150">
+  <tspan
+   x="340"
+   y="150">überkritisches</tspan>
+  <tspan
+   x="340"
+   y="180">Fluid</tspan></text>
+ <text
+   x="350"
+   y="375">Gas</text>
+ <text
+   x="220"
+   y="455">Temperatur (K)</text>
+ <text
+   transform="rotate(-90,50,270)"
+   x="50"
+   y="270">Druck (bar)</text>
+</g>
+</g>
+ </svg>

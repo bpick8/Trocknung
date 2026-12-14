@@ -47,12 +47,12 @@ Mit der molaren Masse $M$ eines Gases kann die Spezifische Gaskonstante $R_\math
 \end{equation}
 und es folgt aus \eqref{eq:allgGasgleichungInt} für Wasserdampf:
 \begin{equation}
-    p \cdot V = \frac{m}{M} \cdot R_\mathrm{m}  \cdot T 
+    p{\mathrm{v}} \cdot V = \frac{m}{M} \cdot R_\mathrm{m}  \cdot T 
               = \frac{R_{\mathrm{m}}}{M_\mathrm{v}} \cdot m \cdot T
               = R_{\mathrm{v}} \cdot m \cdot T
 \end{equation}  
 
-Daraus folgt für den Druck $R_{\mathrm{v}}$ von Wasserdampf betrachtet als ideales Gas:
+Daraus folgt für den Druck $p_{\mathrm{v}}$ von Wasserdampf betrachtet als ideales Gas:
 \begin{equation}
     p_{\mathrm{v}} = \frac{m}{V} \cdot R_{\mathrm{v}} \cdot T \label{eq:p_s}
 \end{equation}
@@ -92,6 +92,31 @@ mit
 %    \item $T = T_{{}^\circ\mathrm{C}} + 273,15\, \mathrm{K}$ : Temperatur in Kelvin
 \end{itemize}
 
+\subsection{KI Information zum Sättigungsdampfdruck}
+
+Es gibt eine sehr geringe Abhängigkeit des Sättigungsdampfdrucks vom Gesamtdruck (den sogenannten \textbf{Poynting-Effekt}). In der Praxis wird dieser Einfluss fast immer vernachlässigt.
+
+\textbf{Ideale Betrachtung (Dalton-Gesetz):} Nach dem Gesetz von Dalton verhalten sich ideale Gase in einem Gemisch so, als wäre jedes Gas allein im Raum vorhanden. Der Sättigungsdampfdruck von Wasser wäre demnach komplett unabhängig vom Luftdruck.
+
+\textbf{Reale Betrachtung (Poynting-Effekt):} Bei sehr hohen Gesamtdrücken drückt die umgebende Luft mechanisch auf das flüssige Wasser. Dadurch erhöht sich das chemische Potenzial der Flüssigkeit, sodass einzelne Wassermoleküle etwas leichter in die Gasphase entweichen können. Zudem finden bei hohem Druck reale Wechselwirkungen zwischen den Luft- und Wassermolekülen statt.
+
+\textbf{Bei normalem Luftdruck (ca. $1\ \textrm{bar}$):} Die Abweichung liegt bei weniger als $0{,}5\ \%$. Das ist so gering, dass es selbst in der Meteorologie meist ignoriert wird.
+
+\textbf{Bei hohem Druck (z. B. $100\ \textrm{bar}$):} Erst bei extremen Drücken in der Hochdrucktechnik steigt der Sättigungsdampfdruck messbar um etwa $8 \%$ bis $10 \%$ an.
+
+Sinkt der Gesamtdruck (z. B. im Hochgebirge), bleibt der Sättigungsdampfdruck des Wassers bei gleicher Temperatur gleich, macht aber nun einen größeren prozentualen Anteil am gesamten Gasdruck aus. Ein Kilogramm Bergluft kann bei gleicher Temperatur daher mehr Gramm Wasser aufnehmen als ein Kilogramm Luft auf Meereshöhe.
+
+Bei einer Dämmschichttrocknung im Unterdruckverfahren bleibt der Sättigungsdampfdruck des Wassers unverändert, aber der Unterdruck beschleunigt die Trocknung physikalisch dennoch spürbar.
+
+Die Druckabsenkung durch Seitenkanalverdichter bei der Dämmschichttrocknung liegt typischerweise im Bereich von $50\ \textrm{mbar}$ bis $250\ \textrm{mbar}$ Unterdruck (also etwa $0,75\ \textrm{bar}$ bis $0,95\ \textrm{bar}$ Gesamtdruck statt $1\ \textrm{bar}$).
+
+Da der Sättigungsdampfdruck bei normaler Raumtemperatur ($20\,^\circ\mathrm{C}$) bei rund 23,4 mbar liegt, wird der Siedepunkt des Wassers bei diesem moderaten Unterdruck noch nicht erreicht. Der Sättigungsdampfdruck selbst hängt weiterhin praktisch nur von der Temperatur in der Dämmschicht ab.
+
+\textbf{Höhere Aufnahmekapazität pro Kilogramm Luft:} Bei ($20\,^\circ\mathrm{C}$) liegt der Sättigungsdampfdruck konstant bei $23,4\ \textrm{mbar}$. Bei $1\ 000\ \textrm{mbar}$ Umgebungsdruck entspricht das einem Anteil von $2,34\ \%$. Senkt der Verdichter den Druck in der Dämmschicht auf $800\ \textrm{mbar}$, macht derselbe Dampfdruck bereits $2,93\ \%$ des Gasgemisches aus – die Luft trägt also pro Kilogramm trockener Luft rund $25\ \%$ mehr Wasser ab.
+
+\textbf{Schnellere Verdunstung (Diffusionsgeschwindigkeit):} Durch die geringere Dichte der Luftmoleküle bei Unterdruck stoßen verdunstende Wassermoleküle seltener mit Luftmolekülen zusammen. Die Diffusion aus den feinen Poren der Dämmung in den Luftstrom läuft schneller ab.
+
+
 
 \subsection{Tetens-Gleichung bzw. Magnus Gleichung}
 
@@ -108,6 +133,9 @@ Es gilt:
     \item $p_{\mathrm{s}}(\vartheta = 0\,{}^\circ\mathrm{C}) = 6{,}11213\;\mathrm{hPa} = 611{,}213\;\mathrm{Pa}$
 \end{itemize}
 
+Jenseits von auf der Erde natürlich auftretenden Temperaturwerten kann die Abweichung der empirisch ermittelten Magnus-Formel zum realen Wert stark zunehmen, weshalb man sich auf die angegebenen Temperaturbereiche beschränken sollte.
+
+
 Die Konstanten variieren in der Literatur, z.\ B.:
 \begin{equation}
     p_\mathrm{s}(\vartheta) 
@@ -115,6 +143,9 @@ Die Konstanten variieren in der Literatur, z.\ B.:
     611{,}153\, \mathrm{Pa} \cdot e^{\frac{22{,}4433 \cdot \vartheta}{\vartheta + 272{,}186^\circ\mathrm{C}}}
     \label{eq:tetens_2}
 \end{equation}
+
+
+
 
 \subsection{Dampfdichte des Wasserdampfs}
 \eqref{eq:tetens_1} eingesetzt in \eqref{eq:Dampfdichte_Wasserdampf} ergibt für die Dampfdichte $\rho_\mathrm{v}$ des Wasserdampfs in $\mathrm{kg} / {\mathrm{m}^3}$:

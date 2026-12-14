@@ -1,4 +1,6 @@
-\section{Absolute Feuchte mit Berücksichtigung des Drucks}
+\section{Exkurs: Absolute Feuchte mit Berücksichtigung des Drucks}
+\subsection{KI generierter Code}
+
 KI generierter Code für die absolute Feuchte unter Berücksichtigung des Drucks:
 \begin{minted}[
     bgcolor=gray!10,   % Grauer Hintergrundkasten
@@ -22,9 +24,10 @@ print(f"Vakuum: {af_vakuum:.2f} g/kg")
 
 Daraus ergibt sich:
 \begin{equation}
-    \text{aF}(\vartheta, rF, p) 
+    aF(\vartheta, rF, p) 
 %   = 622 \cdot \frac{e(\vartheta, rF)}{p - e(\vartheta, rF)}
     = 622 \cdot \frac{\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}}{p - \left(\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}\right)} \quad \left[\frac{\text{g}}{\text{kg}}\right]
+    \label{eq:aF_p}
 \end{equation}
 Mit  
 \begin{align}
@@ -46,11 +49,41 @@ wobei
     \item $e$: Tatsächlicher Wasserdampfpartialdruck in Pa
 \end{itemize}
 
-\begin{tcolorbox}[
-    colback=blue!5!white,    % Hintergrundfarbe (5% Blau, 95% Weiß)
-    colframe=blue!75!black,  % Rahmen- und Titelfarbe
-    title=Offener Punkt,     % Titel des Kastens
-    fonttitle=\bfseries      % Fette Titelschrift
-]
-    Die Fomel \eqref{eq:KI_aF} kann nur eine Näherung sein.
-\end{tcolorbox}
+
+
+\subsection{Vergleich}
+\begin{equation}
+    e(rF, \vartheta)
+    =
+    \frac{rF}{100} \cdot 611{,}2\, \frac{\text{J}}{\text{m}^3} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}
+    \label{eq:Partialdruck_e}
+\end{equation}
+
+\autoref{eq:implementierte_abs_Feuchte}:
+\begin{align}
+    aF(rF, \vartheta)
+    &= 
+    \frac{rF \cdot 611{,}2\, \frac{\text{J}}{\text{m}^3} \cdot e^{\dfrac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}}
+         {461{,}52 \frac{\text{J}}{\text{kg} \cdot \text{K}} \cdot (\vartheta + 273{,}15)\, \text{K}}\cdot \frac{10}{1{,}204\, \frac{\text{kg}}{\text{m}^3}} \\[3ex]
+    &=
+    \frac{e(rF, \vartheta)}
+         {461{,}52 \frac{\text{J}}{\text{kg} \cdot \text{K}} \cdot (\vartheta + 273{,}15)\, \text{K}}\cdot \frac{1000}{1{,}204\, \frac{\text{kg}}{\text{m}^3}} 
+    %\label{eq:implementierte_abs_Feuchte} 
+\end{align}
+
+
+
+\autoref{eq:aF_p}:
+\begin{align}
+    aF(\vartheta, rF, p) 
+%   = 622 \cdot \frac{e(\vartheta, rF)}{p - e(\vartheta, rF)}
+    &= 
+    622 \cdot \frac{\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}}
+                   {p - \left(\frac{rF}{100} \cdot 611{,}2 \cdot e^{\frac{17{,}62 \cdot \vartheta}{\vartheta + 243{,}12}}\right)} 
+    \quad \left[\frac{\text{g}}{\text{kg}}\right] \\[3ex]
+    &=
+    622 \cdot \frac{e(rF, \vartheta)}
+                   {p - e(rF, \vartheta)} 
+    \quad \left[\frac{\text{g}}{\text{kg}}\right]
+    %\label{eq:aF_p}
+\end{align}

@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from lame import generate_lame_points
-from lame import save_latex_plot
+from src import generate_lame_points
+from src import save_latex_plot
 
 def main():
     base_dir = Path(__file__).parent
@@ -20,10 +20,6 @@ def main():
     saved_file = save_latex_plot(x, y, a, b, p, output_dir=output_dir)
     
     print(f"Grafik erfolgreich gespeichert unter: {saved_file}")
-
-
-
-
 
 if __name__ == "__main__":
     main()

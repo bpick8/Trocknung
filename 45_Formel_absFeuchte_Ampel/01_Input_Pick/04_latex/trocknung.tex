@@ -13,6 +13,7 @@
 \usepackage[T1]{fontenc} % Wichtig für korrekte Silbentrennung bei PostScript-Fonts
 \usepackage[ngerman]{babel} % Für deutsche Rechtschreibung und korrekte Silbentrennung 
 \usepackage{amsmath}
+%\usepackage{siunitx}
 \usepackage[most]{tcolorbox} % Lädt tcolorbox mit vielen nützlichen Optionen
 \usepackage{graphicx}
 \usepackage{pgf}
@@ -83,8 +84,6 @@
 \lofoot{\today} % links auf ungeraden Seiten (innen)
 \cfoot{\myversion}
 
-
-
 % ==========================================
 % LITERATURVERZEICHNIS MIT BIBLATEX
 % ==========================================
@@ -95,6 +94,7 @@
     autolang=other       % Richtige Trennung für fremdsprachige Quellen
 ]{biblatex}
 \addbibresource{literatur.bib} % Lädt deine erstellte .bib-Datei
+
 
 \usepackage{minted} % Das mächtige Paket für echtes Syntax-Highlighting
 \usemintedstyle{xcode} % Markdown-Theme z.B. github, monokai, vs, xcode
@@ -118,22 +118,27 @@
 \maketitle % Erzeugt den Titelkopf oben auf Seite 1
 
 \begin{abstract}
-    Dieses Dokument beschreibt die Berechnung des Trocknungsfortschritts aus den Messwerten relative Feuchte und Temperatur. Es werden die Berechnungen der absoluten Feuchte, die Anwendung der Tetens-Gleichung, die Berücksichtigung des Luftdrucks und die Berechnung des Ampelstatus erläutert. Ziel ist es, eine fundierte Grundlage für die Bewertung des Trocknungsprozesses zu schaffen und eine klare Darstellung der Ergebnisse zu ermöglichen.
+    Dieses Dokument beschreibt die Berechnung des Trocknungsfortschritts aus den Messwerten relative Feuchte und Temperatur. Es werden die Berechnungen der absoluten Feuchte, die Anwendung der Tetens-Gleichung und die Berechnung eines Ampelstatus erläutert. 
+    
+    Ziel ist es, eine fundierte Grundlage für die Bewertung des Trocknungsprozesses zu schaffen und eine klare Darstellung der Ergebnisse zu ermöglichen.
+
+    Der Einfluss des Luftdrucks wird diskutiert.
 \end{abstract}
 
 \newpage
 \tableofcontents % Automatisches Inhaltsverzeichnis
 
-\include{include_01_Berechnung_absFeuchte}
-\include{include_20_Exkurs_Herleitung_abs_Feuchte}
-\include{include_03_Dämmschichtrocknung}
-\include{include_04_Ampelstatus_implementiert}
-\include{include_21_Exkurs_Lamesche_Kurve.tex}
-\include{include_97_Exkurs_Kreis.tex}
+\include{include_01_Berechnung_absFeuchte}              % ok
+\include{include_02_Herleitung_abs_Feuchte}      % ok
+\include{include_04_Ampelstatus_implementiert}          % ok
+\include{include_21_Exkurs_Lamesche_Kurve.tex}          
+%\include{include_97_Exkurs_Kreis.tex}
 \include{include_05_LamescheKurve_Halbachsen}
 \include{include_06_Ampelstatus_optimiert}
 \include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
-\include{include_98_offene_Punkte}
+\include{include_03_Dämmschichtrocknung}
+\include{include_97_Exkurs_Wiki_Trocknung.tex}
+
 
 \newpage
 % Hier wird das Literaturverzeichnis gedruckt:
