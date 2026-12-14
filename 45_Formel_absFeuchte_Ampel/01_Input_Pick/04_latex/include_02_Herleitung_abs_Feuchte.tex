@@ -47,7 +47,7 @@ Mit der molaren Masse $M$ eines Gases kann die Spezifische Gaskonstante $R_\math
 \end{equation}
 und es folgt aus \eqref{eq:allgGasgleichungInt} für Wasserdampf:
 \begin{equation}
-    p{\mathrm{v}} \cdot V = \frac{m}{M} \cdot R_\mathrm{m}  \cdot T 
+    p_{\mathrm{v}} \cdot V = \frac{m}{M} \cdot R_\mathrm{m}  \cdot T 
               = \frac{R_{\mathrm{m}}}{M_\mathrm{v}} \cdot m \cdot T
               = R_{\mathrm{v}} \cdot m \cdot T
 \end{equation}  
@@ -134,6 +134,40 @@ Es gilt:
 \end{itemize}
 
 Jenseits von auf der Erde natürlich auftretenden Temperaturwerten kann die Abweichung der empirisch ermittelten Magnus-Formel zum realen Wert stark zunehmen, weshalb man sich auf die angegebenen Temperaturbereiche beschränken sollte.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            axis lines=middle,
+            xmin=0, xmax=35,
+            ymin=0, ymax=6000,
+            scaled y ticks=false, % Verhindert die Exponentialschreibweise (z.B. 10^4)
+            yticklabel style={
+                /pgf/number format/fixed, % Erzwingt normale Dezimalzahlen
+                /pgf/number format/1000 sep={\,} % Schmaler Abstand als Tausendertrennzeichen (optional)
+            },
+            xlabel={$\vartheta$ in $^\circ\mathrm{C}$}, 
+            ylabel={$p_{\mathrm{s}}(\vartheta)$ in $\mathrm{Pa}$},
+            xlabel style={below right},
+            ylabel style={above left},
+            grid=major,
+            legend pos=north west
+        ]  
+            % Sättigungsdampfdruck (Magnus-Formel)
+            \addplot[
+                blue, thick, samples=100, domain=0:35
+            ] {611.2 * exp((17.62 * x) / (x + 243.12))};
+            \addlegendentry{$p_{\mathrm{s}}(\vartheta)$}   
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Sättigungsdampfdruck.}
+    \label{fig:saettigungsdampfdruck}
+\end{figure}
+
+
 
 
 Die Konstanten variieren in der Literatur, z.\ B.:

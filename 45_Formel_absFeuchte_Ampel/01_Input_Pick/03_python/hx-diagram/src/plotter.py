@@ -6,14 +6,14 @@ from .thermodynamics import MollierPhysics
 class MollierPlotter:
     """Erstellt und formatiert das Mollier-h,x-Diagramm."""
 
-    def __init__(self, physics: MollierPhysics, x_max: float = 0.030, t_min: float = -10.0, t_max: float = 50.0):
+    def __init__(self, physics: MollierPhysics, x_max: float = 0.030, t_min: float = -20.0, t_max: float = 70.0):
         self.phys = physics
         self.x_max = x_max  # Maximale absolute Feuchte [kg/kg] (0.030 = 30 g/kg)
         self.t_min = t_min
         self.t_max = t_max
 
-    def plot(self, output_file: str | None = "mollier_hx.pdf", show: bool = True):
-        fig, ax = plt.subplots(figsize=(12, 9), dpi=300)
+    def plot(self, output_file: str | None = "mollier_hx.pdf", show: bool = False):
+        fig, ax = plt.subplots(figsize=(12, 15), dpi=300)
 
         x_grid = np.linspace(0, self.x_max, 500)
         t_grid = np.linspace(self.t_min, self.t_max, 500)
@@ -86,7 +86,7 @@ class MollierPlotter:
         # ---------------------------------------------------------
         # 5. BLAU: Relative Luftfeuchtigkeit phi [%]
         # ---------------------------------------------------------
-        rh_values = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+        rh_values = [0.05,0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
         for rh in rh_values:
             x_rh = self.phys.absolute_humidity(t_grid, rh)
             valid = x_rh <= self.x_max
@@ -130,7 +130,7 @@ class MollierPlotter:
             Line2D([0], [0], color="black", lw=1.0, ls="--", label="Spez. Enthalpie h [kJ/kg] (Isenthalpen)"),
             Line2D([0], [0], color="black", lw=0.7, ls="-", label="Absolute Feuchte x [kg/kg]"),
         ]
-        ax.legend(handles=legend_elements, loc="upper left", framealpha=0.95, fontsize=9)
+        ax.legend(handles=legend_elements, loc="lower right", framealpha=0.95, fontsize=9)
 
         plt.tight_layout()
 

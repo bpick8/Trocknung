@@ -10,12 +10,12 @@ def main():
     plotter = MollierPlotter(
         physics=physics,
         x_max=0.030,  # Bis 0.030 kg/kg (30 g/kg)
-        t_min=-10.0,  # Minimale Temperatur in °C
-        t_max=50.0    # Maximale Temperatur in °C
+        t_min=-20.0,  # Minimale Temperatur in °C
+        t_max=70.0    # Maximale Temperatur in °C
     )
 
     # Diagramm als Vektor-PDF (ideal für LaTeX!) speichern und anzeigen
-    plotter.plot(output_file="mollier_hx_diagramm.pdf", show=True)
+    plotter.plot(output_file="../../04_latex/plots/mollier_hx_diagramm.pdf", show=True)
 
 
 if __name__ == "__main__":
