@@ -1,0 +1,14 @@
+Kapitel                                       ; POLYGON ; full; diff ; status
+include_01_Berechnung_absFeuchte              ; x       ; x   ;      ; ok
+include_02_Herleitung_abs_Feuchte             ; x       ; x   ;      ; ok
+include_03_KI_Info_Saettigungsdampfdruck      ;         ; x   ;  x   ;     
+include_04_Ampelstatus_implementiert          ; x       ; x   ;      ; ok
+include_21_Exkurs_Lamesche_Kurve.tex          ; x       ; x   ;      ; ok   
+include_97_Exkurs_Kreis.tex                   ; x       ; x   ;      ;
+include_05_LamescheKurve_Halbachsen           ; x       ; x   ;      ;  
+include_06_Ampelstatus_optimiert              ; x       ; x   ;      ; 
+include_22_Exkurs_Berechnung_absFeuchte_Druck ;         ; x   ;  x   ;     
+include_03_Dämmschichtrocknung                ;         ; x   ;  x   ; 
+include_80_Senoreinheit                       ;         ; x   ;  x   ;
+include_97_Exkurs_Wiki_Trocknung.tex          ;         ; x   ;  x   ; 
+include_98_Literatur                          ;         ; x   ;  x   ;

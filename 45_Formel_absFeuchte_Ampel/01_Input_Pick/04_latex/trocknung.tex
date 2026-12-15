@@ -9,6 +9,9 @@
         footnotes=bftn
 ]{scrartcl}
 
+\usepackage{datatool}
+\usepackage{etoolbox}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc} % Wichtig für korrekte Silbentrennung bei PostScript-Fonts
 \usepackage[ngerman]{babel} % Für deutsche Rechtschreibung und korrekte Silbentrennung 
@@ -44,6 +47,8 @@
 \usepackage{silence}
 \WarningFilter{latex}{Font shape} 
 \WarningFilter{latex}{Font Info}
+
+\usepackage{array}
 
 % ==========================================
 % MODERNE SCHRIFT FÜR PDFLATEX (Fira Sans)
@@ -112,6 +117,14 @@
     psdextra
 ]{hyperref}
 
+% Standard-Version festlegen, falls kein Parameter übergeben wird
+\providecommand{\version}{full}
+
+% Trennzeichen auf Semikolon setzen und CSV-Tabelle laden
+\DTLsetseparator{;}
+\DTLloaddb{matrix}{config.csv}
+
+
 \begin{document}
 \raggedbottom % Schaltet den Blocksatz für die vertikale Seite ab.
 
@@ -128,17 +141,13 @@
 \newpage
 \tableofcontents % Automatisches Inhaltsverzeichnis
 
-\include{include_01_Berechnung_absFeuchte}              % ok
-\include{include_02_Herleitung_abs_Feuchte}      % ok
-\include{include_04_Ampelstatus_implementiert}          % ok
-\include{include_21_Exkurs_Lamesche_Kurve.tex}          
-%\include{include_97_Exkurs_Kreis.tex}
-\include{include_05_LamescheKurve_Halbachsen}
-\include{include_06_Ampelstatus_optimiert}
-\include{include_22_Exkurs_Berechnung_absFeuchte_Druck}
-\include{include_03_Dämmschichtrocknung}
-\include{include_97_Exkurs_Wiki_Trocknung.tex}
-
+% Tabelle "config.csv" Zeile für Zeile durchlaufen
+\DTLforeach*{matrix}{\kapitel=Kapitel,\aktiv=\version}{%
+    % Prüfen, ob in der gewählten Spalte ein 'x' steht
+    \ifdefstring{\aktiv}{x}{%
+        \include{\kapitel}%
+    }{}%
+}
 
 \newpage
 % Hier wird das Literaturverzeichnis gedruckt:
